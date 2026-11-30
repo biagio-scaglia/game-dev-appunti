@@ -18,6 +18,8 @@ const ENTRIES := {"west": Vector2i(2, 10), "hole": Vector2i(17, 10), "painting":
 const TALKS := ["dead_tree", "root_hole"]
 ## L'albero e il buco tra le radici (le scene della regia li guardano).
 const TREE := Vector2i(14, 4)
+## Dopo la foglia, accanto all'albero la luna lascia uno specchio: si torna a casa da lì.
+const HOME_MIRROR := Vector2i(11, 6)
 const ROOT_HOLE := Vector2i(15, 8)
 
 ## Vertici [x0, y0, x1, y1] inclusi. Chiuso tutto intorno, aperto solo a ovest.

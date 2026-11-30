@@ -504,5 +504,19 @@ else
 		Selene: It might. Leaves don't know they're not supposed to.
 Lethe: I want to go home. ...Just for a little while.
 if selene_met()
-	Selene: Then close your eyes. The moon knows the way.
+	Selene: Then look. The moon left you a door.
+=> END
+
+# Lo specchio di casa (forest_story.gd): accanto all'albero, dopo la foglia. Si torna a casa.
+~ home_mirror
+A mirror stands next to the tree, in the moonlight. It wasn't here before.
+It doesn't show the clearing. It shows her room. The bed. The plant on the windowsill.
+She rests a moment, close to the glass. Her heart loosens.
+do rest()
+if selene_met() and seen("home_mirror") == 0
+	Selene: I can't come through there. ...I'll be here. In the moon. Every night.
+	Lethe: ...Okay.
+- Go home.
+	do go_home_mirror()
+- Stay.
 => END

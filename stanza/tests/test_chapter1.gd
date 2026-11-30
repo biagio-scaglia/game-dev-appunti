@@ -62,7 +62,8 @@ func _drive(talk: Node, pick := 0) -> void:
 			box.choose(pick)
 		elif box.waiting or box.text_label.is_typing:
 			box.advance()
-	await tree.physics_frame
+	for i in 3:                                      # talk_finished arriva dopo due frame di fisica
+		await tree.physics_frame
 
 
 func _dead_tree(zone: Node2D) -> Sprite2D:
@@ -88,21 +89,48 @@ func test_la_foglia_torna_e_il_capitolo_finisce() -> void:
 	zone.talk.talk("dead_tree")
 	await _drive(zone.talk)                          # "I brought it back."
 	await _drive(zone.talk)                          # le ultime parole
-	for i in 400:
+	for i in 400:                                    # la luna lascia lo specchio, la camera torna
 		await tree.process_frame
-		if home[0] != "":
+		if zone.story.home_mirror and not zone.hero.frozen:
 			break
 	assert_true(zone.state.flag("chapter1_done"), "il capitolo è finito")
 	assert_eq(_dead_tree(zone).get_meta(&"tile"), "dead_tree_bloom", "l'albero ha due foglie")
+	assert_eq(home[0], "", "non si torna da sola")
+	assert_true(zone.story.home_mirror != null, "accanto all'albero c'è uno specchio")
+	assert_eq(zone.story.tree_goal(), zone.story.GOAL_HOME, "tornare a casa dallo specchio")
+	var ids: Array = zone.talk.things.map(func(t): return t["id"])
+	assert_true("home_mirror" in ids, "ci si parla")
+	zone.talk.talk("home_mirror")
+	await _drive(zone.talk, 0)                       # "Go home."
+	for i in 100:                                    # l'uscita, il cartello sul buio, l'arrivo
+		await tree.create_timer(0.1).timeout
+		if home[0] != "":
+			break
 	assert_eq(home[0], "home", "e si torna a casa")
+	assert_true(zone.state.flag("came_home"), "la prima volta")
 	assert_eq(String(Main.pending_save.get("place", "")), Main.ROOM_PLACE, "nella stanza")
 	assert_eq(String(Main.pending_save.get("entry", "")), "chapter_end", "risvegliandosi nel letto")
 
 
 func test_l_albero_resta_fiorito() -> void:
-	var zone := await _forest(TREE, {"chapter1_done": true, "item_leaf": true})
+	var zone := await _forest(TREE, {"chapter1_done": true, "item_leaf": true, "came_home": true})
 	assert_eq(_dead_tree(zone).get_meta(&"tile"), "dead_tree_bloom", "dopo il capitolo")
+	assert_true(zone.story.home_mirror != null, "con lo specchio di casa")
 	assert_eq(zone.story.tree_goal(), "", "e niente più da fare qui")
+
+
+func test_dallo_specchio_di_casa_poi_davanti_al_quadro() -> void:
+	var zone := await _forest(TREE, {"chapter1_done": true, "came_home": true})
+	var home := [""]
+	zone.traveled.connect(func(to: String) -> void: home[0] = to)
+	zone.talk.talk("home_mirror")
+	await _drive(zone.talk, 0)
+	for i in 60:
+		await tree.create_timer(0.1).timeout
+		if home[0] != "":
+			break
+	assert_eq(home[0], "home", "Go home")
+	assert_eq(String(Main.pending_save.get("entry", "")), Main.PAINTING_ENTRY, "davanti al quadro, non nel letto")
 
 
 # --- La stanza al ritorno ---------------------------------------------------------------------------

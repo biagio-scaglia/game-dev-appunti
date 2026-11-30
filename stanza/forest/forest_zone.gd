@@ -59,6 +59,7 @@ const ZoneTraps := preload("zone_traps.gd")
 const ZoneBoulders := preload("zone_boulders.gd")
 const ZoneBoss := preload("zone_boss.gd")
 const ZoneLethe := preload("zone_lethe.gd")
+const RouteTransition := preload("res://fx/route_transition.gd")
 const Zones := preload("zones.gd")
 const ForestStory := preload("forest_story.gd")
 const HERO := preload("res://characters/protagonista/protagonista.tscn")
@@ -377,6 +378,8 @@ func talk_things() -> Array[Dictionary]:
 		out.append_array(puzzles.talk_things())
 	if lanterns:
 		out.append_array(lanterns.talk_things())
+	if story and story.home_mirror:
+		out.append({"id": "home_mirror", "rect": ZoneDressing.thing_rect(story.home_mirror)})
 	return out
 
 
@@ -474,11 +477,11 @@ func _on_exit(body: Node, exit: Area2D = null) -> void:
 ## l'entrata da cui si arriva), e la scena cambia.
 func travel(to_zone: String, entry: String) -> void:
 	hero.set(&"frozen", true)
-	var black := ScreenText.black_layer(self, 90)
-	var t := create_tween()
-	t.tween_property(black, "color:a", 1.0, TRAVEL_FADE)
-	t.parallel().tween_property(music, "volume_db", -30.0, TRAVEL_FADE)
-	await t.finished
+	hero.set(&"scripted", true)
+	var tr := RouteTransition.start(get_tree(), told_truth())   # la verità: dolce; le bugie: spirale
+	create_tween().tween_property(music, "volume_db", -30.0, RouteTransition.LEAVE)
+	await tr.leave()
+	tr.arrive()                                 # dall'altra parte (sta sulla radice: sopravvive)
 	var data_out: Dictionary = state.to_save(Vector2.ZERO, int(hero.get("sword_stage")))
 	data_out["zone"] = to_zone
 	data_out["entry"] = entry
@@ -492,11 +495,13 @@ func travel(to_zone: String, entry: String) -> void:
 ## capitolo ("chapter_end": si risveglia nel letto). Lo stato passa come tra le zone.
 func go_home(entry := "painting") -> void:
 	hero.set(&"frozen", true)
-	var black := ScreenText.black_layer(self, 90)
-	var t := create_tween()
-	t.tween_property(black, "color:a", 1.0, TRAVEL_FADE * 2.0)
-	t.parallel().tween_property(music, "volume_db", -30.0, TRAVEL_FADE * 2.0)
-	await t.finished
+	hero.set(&"scripted", true)
+	var tr := RouteTransition.start(get_tree(), told_truth())
+	create_tween().tween_property(music, "volume_db", -30.0, RouteTransition.LEAVE)
+	await tr.leave()
+	if entry == "chapter_end":                  # la fine del capitolo: il cartello, sul buio
+		await tr.card(story.CHAPTER_TITLE, "Two leaves." if told_truth() else "Two leaves. For now.")
+	tr.arrive()
 	state.place = Main.ROOM_PLACE
 	var data_out: Dictionary = state.to_save(Vector2.ZERO, int(hero.get("sword_stage")))
 	data_out["entry"] = entry
@@ -504,6 +509,11 @@ func go_home(entry := "painting") -> void:
 	traveled.emit("home")
 	if is_inside_tree() and get_tree().current_scene == self:
 		get_tree().change_scene_to_file(Main.ROOM)
+
+
+## La strada di Lethe: più verità che bugie (le transizioni, il quadro).
+func told_truth() -> bool:
+	return int(state.truth) >= int(state.lies)
 
 
 ## Dove il capitolo per ora finisce: "To be continued", poi il titolo.

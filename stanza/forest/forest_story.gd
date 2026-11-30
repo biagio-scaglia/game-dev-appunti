@@ -50,6 +50,8 @@ const GOAL_DEER := "Go where the deer sleeps"
 const GOAL_LEAF := "Bring the leaf to the dead tree"
 ## Nel dungeon, con la foglia: si risale dalle radici della prima stanza.
 const GOAL_CLIMB := "Climb back up the roots, under the tree"
+## Dopo la foglia: lo specchio che la luna lascia accanto all'albero.
+const GOAL_HOME := "Go home through the mirror"
 ## La fine del capitolo 1: il cartello.
 const CHAPTER_TITLE := "CHAPTER 1  -  THE FOREST"
 ## Dopo il cuore, i meccanismi uno alla volta (zone_puzzles.gd): così si sa sempre cosa fare.
@@ -273,7 +275,7 @@ func zone_ready(_from_travel: bool) -> void:
 
 func tree_goal() -> String:
 	if state().flag("chapter1_done"):
-		return ""
+		return "" if state().flag("came_home") else GOAL_HOME
 	if state().flag("item_leaf"):
 		return GOAL_LEAF
 	return GOAL_ROOTS if state().flag("tree_seen") else GOAL_TREE
@@ -503,13 +505,53 @@ func _on_lanterns_lit() -> void:
 
 # --- Il passo 7: la foglia all'albero, la fine del capitolo -------------------------------------
 
-## L'albero fiorito (se il capitolo è finito): lo si rimette entrando nella radura.
+## L'albero fiorito (se il capitolo è finito): lo si rimette entrando nella radura, e con lui lo
+## specchio di casa.
 func bloom_tree_if_done() -> void:
 	if zone.zone_id != "tree" or not state().flag("chapter1_done"):
 		return
 	for sprite in zone.thing_nodes():
 		if sprite.get_meta(&"tile") == "dead_tree":
 			ZoneDressing.set_tile(sprite, zone.data, "dead_tree_bloom")
+	spawn_home_mirror(false)
+
+
+## Lo specchio di casa, accanto all'albero (la luna l'ha lasciato lì). `rise`: compare adesso,
+## dal terreno, nella luce.
+var home_mirror: Sprite2D
+
+
+func spawn_home_mirror(rise: bool) -> Sprite2D:
+	if home_mirror or zone.zone_id != "tree":
+		return home_mirror
+	var cell: Vector2i = zone.layout_value("HOME_MIRROR", Vector2i(11, 6))
+	home_mirror = ZoneDressing.thing_sprite(zone.data, "mirror", cell)
+	home_mirror.name = "home_mirror"
+	home_mirror.set_meta(&"puzzle", true)          # ci si parla come "home_mirror", non "mirror"
+	zone.world.add_child(home_mirror)
+	ZoneDressing.build_thing(zone, home_mirror, zone.data)
+	if rise:
+		home_mirror.scale = Vector2(1.0, 0.0)
+		home_mirror.modulate = Color(2.0, 2.0, 2.4, 0.0)
+		var t := home_mirror.create_tween().set_parallel()
+		t.tween_property(home_mirror, "scale", Vector2.ONE, 1.4 * pace).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(home_mirror, "modulate", Color.WHITE, 1.8 * pace)
+		var dust := Sparks.burst(14)
+		dust.position = home_mirror.position + Vector2(0, -20)
+		zone.add_child(dust)
+		dust.emitting = true
+		_sfx(GLINT, 0.9, -4.0)
+	if zone.talk:
+		zone.talk.things = zone.talk_things()
+	return home_mirror
+
+
+## Per i dialoghi (lo specchio di casa): si torna. La prima volta è la fine del capitolo (si
+## risveglia nel letto); dopo, davanti al quadro.
+func go_home_mirror() -> void:
+	var first: bool = not state().flag("came_home")
+	state().set_flag("came_home")
+	zone.go_home.call_deferred("chapter_end" if first else "painting")
 
 
 ## Per i dialoghi: Lethe ha la foglia e sta davanti all'albero.
@@ -571,22 +613,9 @@ func chapter_end() -> void:
 		flash.tween_property(tree_sprite, "modulate", Color.WHITE, 1.4 * pace)
 	await cut.wait(0.8)
 	await cut.say(DIALOGUE, "tree_bloom")
-	await _chapter_card()
-	zone.go_home("chapter_end")
-
-
-## Il cartello di fine capitolo: bianco che sale, il titolo, una riga (com'è andata).
-func _chapter_card() -> void:
-	var white := ScreenText.black_layer(zone, 95)
-	white.color = Color(0.92, 0.94, 1.0, 0.0)
-	var canvas := white.get_parent()
-	var title := ScreenText.centered_line(canvas, CHAPTER_TITLE, Color(0.2, 0.18, 0.3))
-	var line := ScreenText.centered_line(canvas, "Two leaves." if told_truth() else "Two leaves. For now.",
-		Color(0.35, 0.32, 0.45))
-	line.position.y += 26
-	var t := create_tween()
-	t.tween_property(white, "color:a", 1.0, 1.6 * pace)
-	t.tween_property(title, "modulate:a", 1.0, 0.8 * pace)
-	t.tween_property(line, "modulate:a", 1.0, 0.8 * pace)
-	t.tween_interval(2.0 * pace)
-	await t.finished
+	spawn_home_mirror(true)                       # la luna lascia una porta
+	await cut.pan_to(home_mirror.global_position + Vector2(0, -30), 1.0)
+	await cut.wait(1.2)
+	await cut.pan_back(0.8)
+	await cut.end()
+	zone.objective.show_text(GOAL_HOME)
