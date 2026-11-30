@@ -119,12 +119,14 @@ const EYES := [
 ]
 
 ## Le cose con cui si parla (i cue di forest.dialogue che sono tile).
-const TALKS := ["silver_frame", "root_heart", "watering_can", "old_stone"]
+const TALKS := ["silver_frame", "root_heart", "watering_can", "old_stone", "lethe_pool"]
 const THINGS := [
 	# Sotto l'albero: il riposo (la cornice d'argento), le radici da cui si è scesi.
 	["silver_frame", Vector2i(35, 27)],
 	# Il cuore delle radici (il cancello verso l'arena è in GATES).
 	["root_heart", Vector2i(28, 15)],
+	# Una pozza del Lete, prima del cancello dell'arena: la tentazione più forte prima del cervo.
+	["lethe_pool", Vector2i(34, 18)],
 	# Le lanterne: l'annaffiatoio mai usato.
 	["watering_can", Vector2i(5, 19)],
 	# La stanza del masso: la pietra antica col segno (il gesto Aprire).

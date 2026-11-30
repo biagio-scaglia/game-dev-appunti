@@ -156,6 +156,10 @@ func bark(key: String) -> void:
 	if state().flag("bark_" + key):
 		return
 	state().set_flag("bark_" + key)
+	var forgets := int(state().flags.get("selene_forgets", 0))
+	if forgets > 0:                              # il Lete: questa frase non c'è più (silenzio)
+		state().flags["selene_forgets"] = forgets - 1
+		return
 	zone.selene.bark(BARKS[key])
 
 

@@ -129,6 +129,12 @@ elif seen("lethe") == 0
 		Selene: ...Yeah. Me too, a little.
 else
 	The water doesn't move. Selene stays close to her shoulder.
+	- Drink.
+		do drink_lethe()
+		It's cold. Then it isn't anything at all.
+		if lethe_drinks() == 1
+			Selene: See? Better.
+	- Leave it.
 => END
 
 ~ exit
@@ -449,4 +455,17 @@ Lethe: ...From the tree?
 do take_treasure("leaf")
 if selene_met()
 	Selene: Take it back up. To the tree.
+=> END
+
+# Una pozza del Lete nel dungeon (zone_lethe.gd): bere cura tutto e dimentica qualcosa.
+~ lethe_pool
+Black water, very still, in a bowl of roots. It doesn't reflect anything. Not even her.
+It smells like sleep. Like the minute before the alarm goes off.
+- Drink.
+	do drink_lethe()
+	It's cold. Then it isn't anything at all.
+	if lethe_drinks() == 1 and selene_met()
+		Selene: See? Better.
+- Leave it.
+	Lethe: ...Not now.
 => END
