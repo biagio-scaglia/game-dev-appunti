@@ -171,6 +171,8 @@ func test_continue_porta_il_salvataggio_alla_stanza() -> void:
 	var menu: VBoxContainer = title.get_node("%Menu")
 	assert_eq(menu.focused_id(), &"continue", "col salvataggio il focus è su Continue")
 	menu.get_node("continue").pressed.emit()
+	assert_true(title.file_picker.is_open(), "Continue: da quale file")
+	title.file_picker.list.get_node("slot1").pressed.emit()
 	assert_true(await wait_signal(title.start_requested, 3.0), "parte")
 	assert_eq(int(Main.pending_save.get("truth", 0)), 3, "il salvataggio aspetta la stanza")
 	var main := add_scene("res://main.tscn")
@@ -386,6 +388,40 @@ func test_un_secondo_tasto_non_cambia_la_scelta() -> void:
 	assert_eq(menu.get_node("start").focus_mode, Control.FOCUS_NONE, "scelto: le altre voci si spengono")
 	title._on_chosen(&"start")                     # Spazio di nuovo, su New Game
 	title._on_chosen(&"quit")                      # e poi su Quit
+	assert_true(title.file_picker.is_open(), "si sta ancora scegliendo il file")
+	title.file_picker.list.get_node("slot1").pressed.emit()
+	title._on_chosen(&"start")                     # e di nuovo, dopo aver scelto
 	assert_true(await wait_signal(title.start_requested, 3.0), "parte")
 	assert_eq(int(Main.pending_save.get("truth", 0)), 3, "è ancora Continue: il salvataggio non si perde")
 	assert_eq(quits["n"], 0, "e non si chiude il gioco")
+
+
+func test_continue_sceglie_il_file() -> void:
+	SaveStore.write(1, {"saved_at": 10, "truth": 1, "place": "Her Room", "level": 1})
+	SaveStore.write(2, {"saved_at": 20, "truth": 5, "lies": 2, "place": "The Forest", "zone": "roots", "level": 3,
+		"flags": {"prologue_done": true}})
+	SaveStore.write(3, {"saved_at": 30, "truth": 9})       # il File 3 non è di Lethe
+	var title := _title()
+	await tree.process_frame
+	title.skip_reveal()
+	await tree.process_frame
+	title.continue_game()
+	var picker: Control = title.file_picker
+	var ids: Array = []
+	for b in picker.list.get_children():
+		if b is Button:
+			ids.append(String(b.name))
+	assert_eq(ids, ["slot2", "slot1", "back"], "i file di Lethe, il più recente in cima, e Back")
+	var first: Button = picker.list.get_node("slot2")
+	assert_true("under the roots" in first.text and "Lv 3" in first.text, "dove sta e il livello")
+	assert_true("*" in first.text, "il più recente è segnato")
+	assert_true("5 truths, 2 lies" in picker.help_label.text, "sotto: verità e bugie")
+	assert_true("Chapter 1" in picker.help_label.text, "e il capitolo")
+	picker.list.get_node("back").pressed.emit()
+	await tree.create_timer(0.4).timeout
+	assert_false(picker.is_open(), "Back: si torna al titolo")
+	assert_eq(title.get_node("%Menu").focused_id(), &"continue", "su Continue")
+	title.continue_game()
+	picker.list.get_node("slot1").pressed.emit()
+	assert_true(await wait_signal(title.start_requested, 3.0), "parte")
+	assert_eq(int(Main.pending_save.get("truth", 0)), 1, "dal file scelto, non per forza il più recente")

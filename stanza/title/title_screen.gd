@@ -44,6 +44,7 @@ const Settings := preload("res://core/settings_store.gd")
 const Main := preload("res://main.gd")
 const CareNote := preload("care_note.gd")
 const SettingsPage := preload("settings_page.gd")
+const FilePicker := preload("file_picker.gd")
 const FONT := preload("res://ui/fonts/kenpixel_high_square.ttf")
 const MENU := [[&"continue", "Continue"], [&"start", "New Game"], [&"settings", "Settings"],
 	[&"help", "Talk to Someone"], [&"quit", "Quit"]]
@@ -73,6 +74,8 @@ var _leaving := false
 var _reveal: Tween
 var note: Control
 var settings_page: Control
+## Continue: da quale file (title/file_picker.gd).
+var file_picker: Control
 ## Durante le impostazioni è stato cancellato un file (alla chiusura: bussano).
 var _erased := false
 
@@ -92,6 +95,13 @@ func _ready() -> void:
 	add_child(settings_page)
 	settings_page.closed.connect(_on_settings_closed)
 	settings_page.file_erased.connect(func(_slot: int) -> void: _erased = true)
+	file_picker = FilePicker.new()
+	add_child(file_picker)
+	file_picker.chosen.connect(continue_from)
+	file_picker.closed.connect(func() -> void:
+		if not _leaving:
+			menu.set_active(true)
+			menu.focus_id(&"continue"))
 	_hide_all()
 	_breathe(glow)
 	if show_warning and not Settings.has_flag(WARNING_FLAG):
@@ -203,7 +213,7 @@ func _show_menu() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _revealed or _leaving or note.is_open() or settings_page.is_open():
+	if _revealed or _leaving or note.is_open() or settings_page.is_open() or file_picker.is_open():
 		return
 	var pressed := (event is InputEventKey or event is InputEventJoypadButton \
 		or event is InputEventMouseButton) and event.is_pressed() and not event.is_echo()
@@ -213,8 +223,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_chosen(id: StringName) -> void:
-	if _leaving:
-		return                              # già scelto: un secondo tasto non fa altro
+	if _leaving or file_picker.is_open():
+		return                              # già scelto (o si sta scegliendo il file): niente altro
 	sfx_confirm.play()
 	if id in [&"continue", &"start", &"quit"]:
 		menu.set_active(false)
@@ -262,9 +272,17 @@ func open_help() -> void:
 	note.open(&"help")
 
 
-## Continue: come New Game, ma la stanza riparte dal salvataggio più recente.
+## Continue: si sceglie da quale file (title/file_picker.gd): i salvataggi, il più recente
+## in cima.
 func continue_game() -> void:
-	var data := latest_save()
+	if latest_save().is_empty() or _leaving:
+		return
+	file_picker.open()
+
+
+## Si riparte dal file `slot`: come New Game, ma dal posto del salvataggio.
+func continue_from(slot: int) -> void:
+	var data := SaveStore.read(slot)
 	if data.is_empty():
 		return
 	Main.pending_save = data
