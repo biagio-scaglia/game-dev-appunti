@@ -29,6 +29,7 @@ static var pending_save: Dictionary = {}
 ## Vero quando si arriva dalla cutscene di New Game: si parte col risveglio.
 static var from_opening := false
 const Epilogue := preload("prologue/epilogue.gd")
+const RouteTransition := preload("fx/route_transition.gd")
 ## Il nome del posto della stanza nei salvataggi, e dove si torna attraverso il quadro.
 const ROOM_PLACE := "Her Room"
 ## Il quadro della foresta (dopo il capitolo 1): dove sta sulla parete, e la cella della
@@ -143,17 +144,11 @@ func told_truth() -> bool:
 ## Dai dialoghi (il quadro): dentro, nella foresta, davanti all'albero.
 func enter_painting() -> void:
 	hero.set(&"frozen", true)
-	var layer := CanvasLayer.new()
-	layer.layer = 90
-	var white := ColorRect.new()
-	white.color = Color(0.85, 0.92, 1.0, 0.0)
-	white.size = Vector2(640, 360)
-	layer.add_child(white)
-	add_child(layer)
-	var t := create_tween()
-	t.tween_property(white, "color:a", 1.0, 1.2)
-	t.parallel().tween_property(music, "volume_db", -30.0, 1.2)
-	await t.finished
+	hero.set(&"scripted", true)
+	var tr := RouteTransition.start(get_tree(), told_truth())   # la verità: dolce; le bugie: spirale
+	create_tween().tween_property(music, "volume_db", -30.0, RouteTransition.LEAVE)
+	await tr.leave()
+	tr.arrive()
 	state.place = "The Forest"
 	var data := state.to_save(Vector2.ZERO, int(hero.get("sword_stage")))
 	data["zone"] = "tree"
