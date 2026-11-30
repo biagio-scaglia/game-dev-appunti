@@ -42,6 +42,12 @@ vicino alla porta), sotto la porta c'è una striscia di luce con l'ombra di due 
 - Dopo: *"They'll come back tomorrow. They always do."* (la frase che si spegne).
 - Lega il vassoio (il biglietto: *"I'll be right outside"*) a qualcuno che c'è davvero.
 
+## Dopo l'atto 1 (in gioco)
+Lethe si risveglia nel letto, senza Selene, la stessa notte. La stanza è la stessa ma qualcosa è
+cambiato: la pianta ha una foglia nuova, sulla parete c'è il quadro della foresta (com'è andata), e
+le cose dicono cose nuove. Bussano di nuovo; poi la fine dell'atto. Il quadro è la porta per
+tornare nella foresta → [[Il dungeon delle radici]].
+
 ## Da decidere
 - Il giorno cerchiato: **un giorno qualunque**, l'ultimo in cui è uscita (dietro, a matita: *"domani esco."*) → [[Trama - bozza]]
 - Chi ha scritto il biglietto sul vassoio? È la stessa voce che bussa? (Per ora la voce non ha nome.)

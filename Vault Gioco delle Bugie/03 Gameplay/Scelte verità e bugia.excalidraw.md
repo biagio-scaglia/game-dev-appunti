@@ -98,40 +98,60 @@ Ultimo colpo: spada
 "Not that long. ...Right?"
 rotto ^te0100
 
-La foglia verde
-→ all'albero secco (passo 7) ^te0103
+La foglia all'albero: due foglie
+verità: "it's not too late"
+bugie: "it won't last" ^te0103
 
 Il dungeon delle radici ^te0107
 
+Bussano
+"I heard you. Walking around, all night." ^te0109
+
+I went somewhere. I think.
+"You can tell me about it." ^te0112
+
+I was asleep.
+"...Okay. Sleep, then." ^te0115
+
+Say nothing.
+"Goodnight, Lethe." ^te0118
+
+Il quadro della foresta
+verità: notte blu, due foglie
+bugie: grigio, solo il rosso
+→ riporta nella foresta ^te0121
+
+A casa: la fine dell'atto 1 (senza Selene) ^te0126
+
 Il cuore si spezza → risveglio allo specchio
-Selene: "Don't do that again. Please." ^te0109
+Selene: "Don't do that again. Please." ^te0128
 
 That hurt.
-"I know. I felt it too." ^te0111
+"I know. I felt it too." ^te0130
 
-I'm okay. ^te0114
+I'm okay. ^te0133
 
-Il Lete (ruscello, pozza) ^te0117
+Il Lete (ruscello, pozza) ^te0136
 
 Drink
 cura tutto, dimentica le stanze
-o una frase di Selene ^te0119
+o una frase di Selene ^te0138
 
-Leave it. ^te0122
+Leave it. ^te0141
 
-Ogni volta che succede ^te0125
+Ogni volta che succede ^te0144
 
-Legenda ^te0126
+Legenda ^te0145
 
-dove succede ^te0128
+dove succede ^te0147
 
-verità (truth +1) ^te0130
+verità (truth +1) ^te0149
 
-bugia (lies +1) ^te0132
+bugia (lies +1) ^te0151
 
-nessuna delle due ^te0134
+nessuna delle due ^te0153
 
-quello che cambia ^te0136
+quello che cambia ^te0155
 
 %%
 ## Drawing
@@ -234,7 +254,7 @@ quello che cambia ^te0136
    "x": 80,
    "y": 2008.0,
    "width": 1240,
-   "height": 922.0,
+   "height": 942.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
@@ -258,10 +278,39 @@ quello che cambia ^te0136
    "locked": false
   },
   {
-   "id": "re0124",
+   "id": "re0125",
    "type": "rectangle",
    "x": 80,
-   "y": 3000.0,
+   "y": 3020.0,
+   "width": 1240,
+   "height": 458.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "hachure",
+   "strokeWidth": 1,
+   "strokeStyle": "dashed",
+   "roughness": 1,
+   "opacity": 60,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2122810036,
+   "version": 1,
+   "versionNonce": 1454211118,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "re0143",
+   "type": "rectangle",
+   "x": 80,
+   "y": 3548.0,
    "width": 1240,
    "height": 564.0,
    "angle": 0,
@@ -277,9 +326,9 @@ quello che cambia ^te0136
    "roundness": {
     "type": 3
    },
-   "seed": 641268515,
+   "seed": 1597676969,
    "version": 1,
-   "versionNonce": 1402542204,
+   "versionNonce": 848200753,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1764500000000,
@@ -4631,10 +4680,10 @@ quello che cambia ^te0136
   {
    "id": "re0102",
    "type": "rectangle",
-   "x": 559.56,
+   "x": 541.64,
    "y": 2814.0,
-   "width": 280.88,
-   "height": 66.0,
+   "width": 316.72,
+   "height": 86.0,
    "angle": 0,
    "strokeColor": "#6741d9",
    "backgroundColor": "#d0bfff",
@@ -4664,6 +4713,10 @@ quello che cambia ^te0136
     {
      "type": "arrow",
      "id": "ar0105"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0110"
     }
    ],
    "updated": 1764500000000,
@@ -4673,10 +4726,10 @@ quello che cambia ^te0136
   {
    "id": "te0103",
    "type": "text",
-   "x": 574.56,
+   "x": 556.64,
    "y": 2827.0,
-   "width": 250.88000000000002,
-   "height": 40.0,
+   "width": 286.72,
+   "height": 60.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -4696,8 +4749,8 @@ quello che cambia ^te0136
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "La foglia verde\n→ all'albero secco (passo 7)",
-   "originalText": "La foglia verde\n→ all'albero secco (passo 7)",
+   "text": "La foglia all'albero: due foglie\nverità: \"it's not too late\"\nbugie: \"it won't last\"",
+   "originalText": "La foglia all'albero: due foglie\nverità: \"it's not too late\"\nbugie: \"it won't last\"",
    "fontSize": 16,
    "fontFamily": 1,
    "textAlign": "center",
@@ -4849,9 +4902,9 @@ quello che cambia ^te0136
   {
    "id": "re0108",
    "type": "rectangle",
-   "x": 487.88,
-   "y": 3060.0,
-   "width": 424.24,
+   "x": 501.32,
+   "y": 3080.0,
+   "width": 397.36,
    "height": 66.0,
    "angle": 0,
    "strokeColor": "#1971c2",
@@ -4877,11 +4930,19 @@ quello che cambia ^te0136
     },
     {
      "type": "arrow",
-     "id": "ar0112"
+     "id": "ar0110"
     },
     {
      "type": "arrow",
-     "id": "ar0115"
+     "id": "ar0113"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0116"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0119"
     }
    ],
    "updated": 1764500000000,
@@ -4891,9 +4952,9 @@ quello che cambia ^te0136
   {
    "id": "te0109",
    "type": "text",
-   "x": 502.88,
-   "y": 3073.0,
-   "width": 394.24,
+   "x": 516.3199999999999,
+   "y": 3093.0,
+   "width": 367.36,
    "height": 40.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -4914,8 +4975,8 @@ quello che cambia ^te0136
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "Il cuore si spezza → risveglio allo specchio\nSelene: \"Don't do that again. Please.\"",
-   "originalText": "Il cuore si spezza → risveglio allo specchio\nSelene: \"Don't do that again. Please.\"",
+   "text": "Bussano\n\"I heard you. Walking around, all night.\"",
+   "originalText": "Bussano\n\"I heard you. Walking around, all night.\"",
    "fontSize": 16,
    "fontFamily": 1,
    "textAlign": "center",
@@ -4925,11 +4986,63 @@ quello che cambia ^te0136
    "autoResize": true
   },
   {
-   "id": "re0110",
+   "id": "ar0110",
+   "type": "arrow",
+   "x": 700.0,
+   "y": 2904.0,
+   "width": 0.0,
+   "height": 172.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1489978367,
+   "version": 1,
+   "versionNonce": 320983000,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0,
+     172.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "re0102",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "re0108",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "re0111",
    "type": "rectangle",
-   "x": 412.48,
-   "y": 3186.0,
-   "width": 245.04000000000002,
+   "x": 234.04,
+   "y": 3206.0,
+   "width": 271.92,
    "height": 66.0,
    "angle": 0,
    "strokeColor": "#2f9e44",
@@ -4944,18 +5057,22 @@ quello che cambia ^te0136
    "roundness": {
     "type": 3
    },
-   "seed": 1489978367,
+   "seed": 365677836,
    "version": 1,
-   "versionNonce": 320983000,
+   "versionNonce": 1948926396,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "te0111"
+     "id": "te0112"
     },
     {
      "type": "arrow",
-     "id": "ar0112"
+     "id": "ar0113"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0122"
     }
    ],
    "updated": 1764500000000,
@@ -4963,11 +5080,11 @@ quello che cambia ^te0136
    "locked": false
   },
   {
-   "id": "te0111",
+   "id": "te0112",
    "type": "text",
-   "x": 427.48,
-   "y": 3199.0,
-   "width": 215.04000000000002,
+   "x": 249.04,
+   "y": 3219.0,
+   "width": 241.92000000000002,
    "height": 40.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -4980,30 +5097,30 @@ quello che cambia ^te0136
    "groupIds": [],
    "frameId": null,
    "roundness": null,
-   "seed": 365677836,
+   "seed": 1637061270,
    "version": 1,
-   "versionNonce": 1948926396,
+   "versionNonce": 881983138,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "That hurt.\n\"I know. I felt it too.\"",
-   "originalText": "That hurt.\n\"I know. I felt it too.\"",
+   "text": "I went somewhere. I think.\n\"You can tell me about it.\"",
+   "originalText": "I went somewhere. I think.\n\"You can tell me about it.\"",
    "fontSize": 16,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "re0110",
+   "containerId": "re0111",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "ar0112",
+   "id": "ar0113",
    "type": "arrow",
    "x": 700.0,
-   "y": 3130.0,
-   "width": -165.0,
+   "y": 3150.0,
+   "width": -330.0,
    "height": 52.0,
    "angle": 0,
    "strokeColor": "#2f9e44",
@@ -5018,9 +5135,9 @@ quello che cambia ^te0136
    "roundness": {
     "type": 2
    },
-   "seed": 1637061270,
+   "seed": 1336462294,
    "version": 1,
-   "versionNonce": 881983138,
+   "versionNonce": 1669155829,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1764500000000,
@@ -5032,7 +5149,7 @@ quello che cambia ^te0136
      0
     ],
     [
-     -165.0,
+     -330.0,
      52.0
     ]
    ],
@@ -5043,7 +5160,7 @@ quello che cambia ^te0136
     "gap": 4
    },
    "endBinding": {
-    "elementId": "re0110",
+    "elementId": "re0111",
     "focus": 0,
     "gap": 4
    },
@@ -5051,12 +5168,12 @@ quello che cambia ^te0136
    "endArrowhead": "arrow"
   },
   {
-   "id": "re0113",
+   "id": "re0114",
    "type": "rectangle",
-   "x": 780.0,
-   "y": 3186.0,
-   "width": 170,
-   "height": 46.0,
+   "x": 581.96,
+   "y": 3206.0,
+   "width": 236.08,
+   "height": 66.0,
    "angle": 0,
    "strokeColor": "#e03131",
    "backgroundColor": "#ffc9c9",
@@ -5070,18 +5187,22 @@ quello che cambia ^te0136
    "roundness": {
     "type": 3
    },
-   "seed": 1336462294,
+   "seed": 1003736411,
    "version": 1,
-   "versionNonce": 1669155829,
+   "versionNonce": 2090154402,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "te0114"
+     "id": "te0115"
     },
     {
      "type": "arrow",
-     "id": "ar0115"
+     "id": "ar0116"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0123"
     }
    ],
    "updated": 1764500000000,
@@ -5089,12 +5210,12 @@ quello che cambia ^te0136
    "locked": false
   },
   {
-   "id": "te0114",
+   "id": "te0115",
    "type": "text",
-   "x": 824.68,
-   "y": 3199.0,
-   "width": 80.64000000000001,
-   "height": 20.0,
+   "x": 596.96,
+   "y": 3219.0,
+   "width": 206.08,
+   "height": 40.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -5106,30 +5227,30 @@ quello che cambia ^te0136
    "groupIds": [],
    "frameId": null,
    "roundness": null,
-   "seed": 1003736411,
+   "seed": 1718235885,
    "version": 1,
-   "versionNonce": 2090154402,
+   "versionNonce": 408535901,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "I'm okay.",
-   "originalText": "I'm okay.",
+   "text": "I was asleep.\n\"...Okay. Sleep, then.\"",
+   "originalText": "I was asleep.\n\"...Okay. Sleep, then.\"",
    "fontSize": 16,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "re0113",
+   "containerId": "re0114",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "ar0115",
+   "id": "ar0116",
    "type": "arrow",
    "x": 700.0,
-   "y": 3130.0,
-   "width": 165.0,
+   "y": 3150.0,
+   "width": 0.0,
    "height": 52.0,
    "angle": 0,
    "strokeColor": "#e03131",
@@ -5144,9 +5265,9 @@ quello che cambia ^te0136
    "roundness": {
     "type": 2
    },
-   "seed": 1718235885,
+   "seed": 331546794,
    "version": 1,
-   "versionNonce": 408535901,
+   "versionNonce": 491563816,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1764500000000,
@@ -5158,7 +5279,7 @@ quello che cambia ^te0136
      0
     ],
     [
-     165.0,
+     0.0,
      52.0
     ]
    ],
@@ -5169,7 +5290,7 @@ quello che cambia ^te0136
     "gap": 4
    },
    "endBinding": {
-    "elementId": "re0113",
+    "elementId": "re0114",
     "focus": 0,
     "gap": 4
    },
@@ -5177,216 +5298,12 @@ quello che cambia ^te0136
    "endArrowhead": "arrow"
   },
   {
-   "id": "re0116",
+   "id": "re0117",
    "type": "rectangle",
-   "x": 570.0,
-   "y": 3312.0,
-   "width": 260,
-   "height": 46.0,
-   "angle": 0,
-   "strokeColor": "#1971c2",
-   "backgroundColor": "#a5d8ff",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": {
-    "type": 3
-   },
-   "seed": 331546794,
-   "version": 1,
-   "versionNonce": 491563816,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "te0117"
-    },
-    {
-     "type": "arrow",
-     "id": "ar0120"
-    },
-    {
-     "type": "arrow",
-     "id": "ar0123"
-    }
-   ],
-   "updated": 1764500000000,
-   "link": null,
-   "locked": false
-  },
-  {
-   "id": "te0117",
-   "type": "text",
-   "x": 588.0,
-   "y": 3325.0,
-   "width": 224.00000000000003,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 1571453117,
-   "version": 1,
-   "versionNonce": 1863815032,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1764500000000,
-   "link": null,
-   "locked": false,
-   "text": "Il Lete (ruscello, pozza)",
-   "originalText": "Il Lete (ruscello, pozza)",
-   "fontSize": 16,
-   "fontFamily": 1,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "re0116",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "re0118",
-   "type": "rectangle",
-   "x": 381.12,
-   "y": 3418.0,
-   "width": 307.76000000000005,
-   "height": 86.0,
-   "angle": 0,
-   "strokeColor": "#6741d9",
-   "backgroundColor": "#d0bfff",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": {
-    "type": 3
-   },
-   "seed": 1786245992,
-   "version": 1,
-   "versionNonce": 1907993575,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "te0119"
-    },
-    {
-     "type": "arrow",
-     "id": "ar0120"
-    }
-   ],
-   "updated": 1764500000000,
-   "link": null,
-   "locked": false
-  },
-  {
-   "id": "te0119",
-   "type": "text",
-   "x": 396.12,
-   "y": 3431.0,
-   "width": 277.76000000000005,
-   "height": 60.0,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 287410075,
-   "version": 1,
-   "versionNonce": 841180801,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1764500000000,
-   "link": null,
-   "locked": false,
-   "text": "Drink\ncura tutto, dimentica le stanze\no una frase di Selene",
-   "originalText": "Drink\ncura tutto, dimentica le stanze\no una frase di Selene",
-   "fontSize": 16,
-   "fontFamily": 1,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "re0118",
-   "lineHeight": 1.25,
-   "autoResize": true
-  },
-  {
-   "id": "ar0120",
-   "type": "arrow",
-   "x": 700.0,
-   "y": 3362.0,
-   "width": -165.0,
-   "height": 52.0,
-   "angle": 0,
-   "strokeColor": "#6741d9",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1.5,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": {
-    "type": 2
-   },
-   "seed": 1298392071,
-   "version": 1,
-   "versionNonce": 2055905002,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1764500000000,
-   "link": null,
-   "locked": false,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     -165.0,
-     52.0
-    ]
-   ],
-   "lastCommittedPoint": null,
-   "startBinding": {
-    "elementId": "re0116",
-    "focus": 0,
-    "gap": 4
-   },
-   "endBinding": {
-    "elementId": "re0118",
-    "focus": 0,
-    "gap": 4
-   },
-   "startArrowhead": null,
-   "endArrowhead": "arrow"
-  },
-  {
-   "id": "re0121",
-   "type": "rectangle",
-   "x": 780.0,
-   "y": 3418.0,
-   "width": 170,
-   "height": 46.0,
+   "x": 929.88,
+   "y": 3206.0,
+   "width": 200.24,
+   "height": 66.0,
    "angle": 0,
    "strokeColor": "#868e96",
    "backgroundColor": "#e9ecef",
@@ -5400,18 +5317,22 @@ quello che cambia ^te0136
    "roundness": {
     "type": 3
    },
-   "seed": 1814470980,
+   "seed": 1571453117,
    "version": 1,
-   "versionNonce": 507546959,
+   "versionNonce": 1863815032,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "te0122"
+     "id": "te0118"
     },
     {
      "type": "arrow",
-     "id": "ar0123"
+     "id": "ar0119"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0124"
     }
    ],
    "updated": 1764500000000,
@@ -5419,12 +5340,12 @@ quello che cambia ^te0136
    "locked": false
   },
   {
-   "id": "te0122",
+   "id": "te0118",
    "type": "text",
-   "x": 824.68,
-   "y": 3431.0,
-   "width": 80.64000000000001,
-   "height": 20.0,
+   "x": 944.88,
+   "y": 3219.0,
+   "width": 170.24,
+   "height": 40.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -5436,6 +5357,178 @@ quello che cambia ^te0136
    "groupIds": [],
    "frameId": null,
    "roundness": null,
+   "seed": 1786245992,
+   "version": 1,
+   "versionNonce": 1907993575,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "Say nothing.\n\"Goodnight, Lethe.\"",
+   "originalText": "Say nothing.\n\"Goodnight, Lethe.\"",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0117",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "ar0119",
+   "type": "arrow",
+   "x": 700.0,
+   "y": 3150.0,
+   "width": 330.0,
+   "height": 52.0,
+   "angle": 0,
+   "strokeColor": "#868e96",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 287410075,
+   "version": 1,
+   "versionNonce": 841180801,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     330.0,
+     52.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "re0108",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "re0117",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "re0120",
+   "type": "rectangle",
+   "x": 555.0799999999999,
+   "y": 3322.0,
+   "width": 289.84000000000003,
+   "height": 106.0,
+   "angle": 0,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1298392071,
+   "version": 1,
+   "versionNonce": 2055905002,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "te0121"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0122"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0123"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0124"
+    }
+   ],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "te0121",
+   "type": "text",
+   "x": 570.0799999999999,
+   "y": 3335.0,
+   "width": 259.84000000000003,
+   "height": 80.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1814470980,
+   "version": 1,
+   "versionNonce": 507546959,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "Il quadro della foresta\nverità: notte blu, due foglie\nbugie: grigio, solo il rosso\n→ riporta nella foresta",
+   "originalText": "Il quadro della foresta\nverità: notte blu, due foglie\nbugie: grigio, solo il rosso\n→ riporta nella foresta",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0120",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "ar0122",
+   "type": "arrow",
+   "x": 370.0,
+   "y": 3276.0,
+   "width": 330.0,
+   "height": 42.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
    "seed": 718878600,
    "version": 1,
    "versionNonce": 1596022485,
@@ -5444,25 +5537,39 @@ quello che cambia ^te0136
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "Leave it.",
-   "originalText": "Leave it.",
-   "fontSize": 16,
-   "fontFamily": 1,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "re0121",
-   "lineHeight": 1.25,
-   "autoResize": true
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     330.0,
+     42.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "re0111",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "re0120",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
   },
   {
    "id": "ar0123",
    "type": "arrow",
    "x": 700.0,
-   "y": 3362.0,
-   "width": 165.0,
-   "height": 52.0,
+   "y": 3276.0,
+   "width": 0.0,
+   "height": 42.0,
    "angle": 0,
-   "strokeColor": "#868e96",
+   "strokeColor": "#495057",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
@@ -5488,18 +5595,18 @@ quello che cambia ^te0136
      0
     ],
     [
-     165.0,
-     52.0
+     0.0,
+     42.0
     ]
    ],
    "lastCommittedPoint": null,
    "startBinding": {
-    "elementId": "re0116",
+    "elementId": "re0114",
     "focus": 0,
     "gap": 4
    },
    "endBinding": {
-    "elementId": "re0121",
+    "elementId": "re0120",
     "focus": 0,
     "gap": 4
    },
@@ -5507,50 +5614,66 @@ quello che cambia ^te0136
    "endArrowhead": "arrow"
   },
   {
-   "id": "te0125",
-   "type": "text",
-   "x": 100,
-   "y": 3012.0,
-   "width": 295.68,
-   "height": 30.0,
+   "id": "ar0124",
+   "type": "arrow",
+   "x": 1030.0,
+   "y": 3276.0,
+   "width": -330.0,
+   "height": 42.0,
    "angle": 0,
    "strokeColor": "#495057",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
-   "strokeWidth": 2,
+   "strokeWidth": 1.5,
    "strokeStyle": "solid",
    "roughness": 1,
    "opacity": 100,
    "groupIds": [],
    "frameId": null,
-   "roundness": null,
-   "seed": 2122810036,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 641268515,
    "version": 1,
-   "versionNonce": 1454211118,
+   "versionNonce": 1402542204,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "Ogni volta che succede",
-   "originalText": "Ogni volta che succede",
-   "fontSize": 24,
-   "fontFamily": 1,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "lineHeight": 1.25,
-   "autoResize": true
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -330.0,
+     42.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "re0117",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "re0120",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
   },
   {
    "id": "te0126",
    "type": "text",
-   "x": 1400,
-   "y": 120,
-   "width": 94.08000000000001,
+   "x": 100,
+   "y": 3032.0,
+   "width": 564.48,
    "height": 30.0,
    "angle": 0,
-   "strokeColor": "#1e1e1e",
+   "strokeColor": "#495057",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 2,
@@ -5568,8 +5691,8 @@ quello che cambia ^te0136
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "Legenda",
-   "originalText": "Legenda",
+   "text": "A casa: la fine dell'atto 1 (senza Selene)",
+   "originalText": "A casa: la fine dell'atto 1 (senza Selene)",
    "fontSize": 24,
    "fontFamily": 1,
    "textAlign": "left",
@@ -5581,10 +5704,10 @@ quello che cambia ^te0136
   {
    "id": "re0127",
    "type": "rectangle",
-   "x": 1410.0,
-   "y": 170,
-   "width": 200,
-   "height": 46.0,
+   "x": 487.88,
+   "y": 3608.0,
+   "width": 424.24,
+   "height": 66.0,
    "angle": 0,
    "strokeColor": "#1971c2",
    "backgroundColor": "#a5d8ff",
@@ -5606,6 +5729,14 @@ quello che cambia ^te0136
     {
      "type": "text",
      "id": "te0128"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0131"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0134"
     }
    ],
    "updated": 1764500000000,
@@ -5615,10 +5746,10 @@ quello che cambia ^te0136
   {
    "id": "te0128",
    "type": "text",
-   "x": 1456.24,
-   "y": 183,
-   "width": 107.52000000000001,
-   "height": 20.0,
+   "x": 502.88,
+   "y": 3621.0,
+   "width": 394.24,
+   "height": 40.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -5638,8 +5769,8 @@ quello che cambia ^te0136
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "dove succede",
-   "originalText": "dove succede",
+   "text": "Il cuore si spezza → risveglio allo specchio\nSelene: \"Don't do that again. Please.\"",
+   "originalText": "Il cuore si spezza → risveglio allo specchio\nSelene: \"Don't do that again. Please.\"",
    "fontSize": 16,
    "fontFamily": 1,
    "textAlign": "center",
@@ -5651,10 +5782,10 @@ quello che cambia ^te0136
   {
    "id": "re0129",
    "type": "rectangle",
-   "x": 1410.0,
-   "y": 240,
-   "width": 200,
-   "height": 46.0,
+   "x": 412.48,
+   "y": 3734.0,
+   "width": 245.04000000000002,
+   "height": 66.0,
    "angle": 0,
    "strokeColor": "#2f9e44",
    "backgroundColor": "#b2f2bb",
@@ -5676,6 +5807,10 @@ quello che cambia ^te0136
     {
      "type": "text",
      "id": "te0130"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0131"
     }
    ],
    "updated": 1764500000000,
@@ -5685,10 +5820,10 @@ quello che cambia ^te0136
   {
    "id": "te0130",
    "type": "text",
-   "x": 1433.84,
-   "y": 253,
-   "width": 152.32000000000002,
-   "height": 20.0,
+   "x": 427.48,
+   "y": 3747.0,
+   "width": 215.04000000000002,
+   "height": 40.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -5708,8 +5843,8 @@ quello che cambia ^te0136
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "verità (truth +1)",
-   "originalText": "verità (truth +1)",
+   "text": "That hurt.\n\"I know. I felt it too.\"",
+   "originalText": "That hurt.\n\"I know. I felt it too.\"",
    "fontSize": 16,
    "fontFamily": 1,
    "textAlign": "center",
@@ -5719,11 +5854,63 @@ quello che cambia ^te0136
    "autoResize": true
   },
   {
-   "id": "re0131",
+   "id": "ar0131",
+   "type": "arrow",
+   "x": 700.0,
+   "y": 3678.0,
+   "width": -165.0,
+   "height": 52.0,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1054161831,
+   "version": 1,
+   "versionNonce": 1765991169,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -165.0,
+     52.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "re0127",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "re0129",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "re0132",
    "type": "rectangle",
-   "x": 1410.0,
-   "y": 310,
-   "width": 200,
+   "x": 780.0,
+   "y": 3734.0,
+   "width": 170,
    "height": 46.0,
    "angle": 0,
    "strokeColor": "#e03131",
@@ -5738,14 +5925,18 @@ quello che cambia ^te0136
    "roundness": {
     "type": 3
    },
-   "seed": 1054161831,
+   "seed": 1260362438,
    "version": 1,
-   "versionNonce": 1765991169,
+   "versionNonce": 1532403809,
    "isDeleted": false,
    "boundElements": [
     {
      "type": "text",
-     "id": "te0132"
+     "id": "te0133"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0134"
     }
    ],
    "updated": 1764500000000,
@@ -5753,11 +5944,11 @@ quello che cambia ^te0136
    "locked": false
   },
   {
-   "id": "te0132",
+   "id": "te0133",
    "type": "text",
-   "x": 1442.8,
-   "y": 323,
-   "width": 134.4,
+   "x": 824.68,
+   "y": 3747.0,
+   "width": 80.64000000000001,
    "height": 20.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -5770,76 +5961,44 @@ quello che cambia ^te0136
    "groupIds": [],
    "frameId": null,
    "roundness": null,
-   "seed": 1260362438,
+   "seed": 984445074,
    "version": 1,
-   "versionNonce": 1532403809,
+   "versionNonce": 774869462,
    "isDeleted": false,
    "boundElements": [],
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "bugia (lies +1)",
-   "originalText": "bugia (lies +1)",
+   "text": "I'm okay.",
+   "originalText": "I'm okay.",
    "fontSize": 16,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "re0131",
+   "containerId": "re0132",
    "lineHeight": 1.25,
    "autoResize": true
   },
   {
-   "id": "re0133",
-   "type": "rectangle",
-   "x": 1410.0,
-   "y": 380,
-   "width": 200,
-   "height": 46.0,
+   "id": "ar0134",
+   "type": "arrow",
+   "x": 700.0,
+   "y": 3678.0,
+   "width": 165.0,
+   "height": 52.0,
    "angle": 0,
-   "strokeColor": "#868e96",
-   "backgroundColor": "#e9ecef",
+   "strokeColor": "#e03131",
+   "backgroundColor": "transparent",
    "fillStyle": "solid",
-   "strokeWidth": 2,
+   "strokeWidth": 1.5,
    "strokeStyle": "solid",
    "roughness": 1,
    "opacity": 100,
    "groupIds": [],
    "frameId": null,
    "roundness": {
-    "type": 3
+    "type": 2
    },
-   "seed": 984445074,
-   "version": 1,
-   "versionNonce": 774869462,
-   "isDeleted": false,
-   "boundElements": [
-    {
-     "type": "text",
-     "id": "te0134"
-    }
-   ],
-   "updated": 1764500000000,
-   "link": null,
-   "locked": false
-  },
-  {
-   "id": "te0134",
-   "type": "text",
-   "x": 1433.84,
-   "y": 393,
-   "width": 152.32000000000002,
-   "height": 20.0,
-   "angle": 0,
-   "strokeColor": "#1e1e1e",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 1,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
    "seed": 7269232,
    "version": 1,
    "versionNonce": 227287084,
@@ -5848,26 +6007,40 @@ quello che cambia ^te0136
    "updated": 1764500000000,
    "link": null,
    "locked": false,
-   "text": "nessuna delle due",
-   "originalText": "nessuna delle due",
-   "fontSize": 16,
-   "fontFamily": 1,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "containerId": "re0133",
-   "lineHeight": 1.25,
-   "autoResize": true
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     165.0,
+     52.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "re0127",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "re0132",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
   },
   {
    "id": "re0135",
    "type": "rectangle",
-   "x": 1410.0,
-   "y": 450,
-   "width": 200,
+   "x": 570.0,
+   "y": 3860.0,
+   "width": 260,
    "height": 46.0,
    "angle": 0,
-   "strokeColor": "#6741d9",
-   "backgroundColor": "#d0bfff",
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
    "fillStyle": "solid",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -5886,6 +6059,14 @@ quello che cambia ^te0136
     {
      "type": "text",
      "id": "te0136"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0139"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0142"
     }
    ],
    "updated": 1764500000000,
@@ -5895,9 +6076,9 @@ quello che cambia ^te0136
   {
    "id": "te0136",
    "type": "text",
-   "x": 1433.84,
-   "y": 463,
-   "width": 152.32000000000002,
+   "x": 588.0,
+   "y": 3873.0,
+   "width": 224.00000000000003,
    "height": 20.0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -5918,13 +6099,687 @@ quello che cambia ^te0136
    "updated": 1764500000000,
    "link": null,
    "locked": false,
+   "text": "Il Lete (ruscello, pozza)",
+   "originalText": "Il Lete (ruscello, pozza)",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0135",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "re0137",
+   "type": "rectangle",
+   "x": 381.12,
+   "y": 3966.0,
+   "width": 307.76000000000005,
+   "height": 86.0,
+   "angle": 0,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1898656833,
+   "version": 1,
+   "versionNonce": 1682794603,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "te0138"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0139"
+    }
+   ],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "te0138",
+   "type": "text",
+   "x": 396.12,
+   "y": 3979.0,
+   "width": 277.76000000000005,
+   "height": 60.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 604162610,
+   "version": 1,
+   "versionNonce": 1081027063,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "Drink\ncura tutto, dimentica le stanze\no una frase di Selene",
+   "originalText": "Drink\ncura tutto, dimentica le stanze\no una frase di Selene",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0137",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "ar0139",
+   "type": "arrow",
+   "x": 700.0,
+   "y": 3910.0,
+   "width": -165.0,
+   "height": 52.0,
+   "angle": 0,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1555549324,
+   "version": 1,
+   "versionNonce": 1460477811,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -165.0,
+     52.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "re0135",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "re0137",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "re0140",
+   "type": "rectangle",
+   "x": 780.0,
+   "y": 3966.0,
+   "width": 170,
+   "height": 46.0,
+   "angle": 0,
+   "strokeColor": "#868e96",
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 572324787,
+   "version": 1,
+   "versionNonce": 1861438674,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "te0141"
+    },
+    {
+     "type": "arrow",
+     "id": "ar0142"
+    }
+   ],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "te0141",
+   "type": "text",
+   "x": 824.68,
+   "y": 3979.0,
+   "width": 80.64000000000001,
+   "height": 20.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 354592979,
+   "version": 1,
+   "versionNonce": 618210160,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "Leave it.",
+   "originalText": "Leave it.",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0140",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "ar0142",
+   "type": "arrow",
+   "x": 700.0,
+   "y": 3910.0,
+   "width": 165.0,
+   "height": 52.0,
+   "angle": 0,
+   "strokeColor": "#868e96",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 2
+   },
+   "seed": 763081301,
+   "version": 1,
+   "versionNonce": 1225638853,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     165.0,
+     52.0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "re0135",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "re0140",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "te0144",
+   "type": "text",
+   "x": 100,
+   "y": 3560.0,
+   "width": 295.68,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#495057",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1505132030,
+   "version": 1,
+   "versionNonce": 401438654,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "Ogni volta che succede",
+   "originalText": "Ogni volta che succede",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "te0145",
+   "type": "text",
+   "x": 1400,
+   "y": 120,
+   "width": 94.08000000000001,
+   "height": 30.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 330975742,
+   "version": 1,
+   "versionNonce": 1728928106,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "Legenda",
+   "originalText": "Legenda",
+   "fontSize": 24,
+   "fontFamily": 1,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "re0146",
+   "type": "rectangle",
+   "x": 1410.0,
+   "y": 170,
+   "width": 200,
+   "height": 46.0,
+   "angle": 0,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 771700955,
+   "version": 1,
+   "versionNonce": 1415826009,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "te0147"
+    }
+   ],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "te0147",
+   "type": "text",
+   "x": 1456.24,
+   "y": 183,
+   "width": 107.52000000000001,
+   "height": 20.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1597270837,
+   "version": 1,
+   "versionNonce": 1403047785,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "dove succede",
+   "originalText": "dove succede",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0146",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "re0148",
+   "type": "rectangle",
+   "x": 1410.0,
+   "y": 240,
+   "width": 200,
+   "height": 46.0,
+   "angle": 0,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 749999194,
+   "version": 1,
+   "versionNonce": 1290981861,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "te0149"
+    }
+   ],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "te0149",
+   "type": "text",
+   "x": 1433.84,
+   "y": 253,
+   "width": 152.32000000000002,
+   "height": 20.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 99520262,
+   "version": 1,
+   "versionNonce": 86328817,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "verità (truth +1)",
+   "originalText": "verità (truth +1)",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0148",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "re0150",
+   "type": "rectangle",
+   "x": 1410.0,
+   "y": 310,
+   "width": 200,
+   "height": 46.0,
+   "angle": 0,
+   "strokeColor": "#e03131",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 380998747,
+   "version": 1,
+   "versionNonce": 1541976567,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "te0151"
+    }
+   ],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "te0151",
+   "type": "text",
+   "x": 1442.8,
+   "y": 323,
+   "width": 134.4,
+   "height": 20.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 422615544,
+   "version": 1,
+   "versionNonce": 680605198,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "bugia (lies +1)",
+   "originalText": "bugia (lies +1)",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0150",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "re0152",
+   "type": "rectangle",
+   "x": 1410.0,
+   "y": 380,
+   "width": 200,
+   "height": 46.0,
+   "angle": 0,
+   "strokeColor": "#868e96",
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 783408412,
+   "version": 1,
+   "versionNonce": 2127044267,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "te0153"
+    }
+   ],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "te0153",
+   "type": "text",
+   "x": 1433.84,
+   "y": 393,
+   "width": 152.32000000000002,
+   "height": 20.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 330274967,
+   "version": 1,
+   "versionNonce": 501756778,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
+   "text": "nessuna delle due",
+   "originalText": "nessuna delle due",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "re0152",
+   "lineHeight": 1.25,
+   "autoResize": true
+  },
+  {
+   "id": "re0154",
+   "type": "rectangle",
+   "x": 1410.0,
+   "y": 450,
+   "width": 200,
+   "height": 46.0,
+   "angle": 0,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 738824811,
+   "version": 1,
+   "versionNonce": 2057850602,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "te0155"
+    }
+   ],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false
+  },
+  {
+   "id": "te0155",
+   "type": "text",
+   "x": 1433.84,
+   "y": 463,
+   "width": 152.32000000000002,
+   "height": 20.0,
+   "angle": 0,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 954221723,
+   "version": 1,
+   "versionNonce": 1300795545,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1764500000000,
+   "link": null,
+   "locked": false,
    "text": "quello che cambia",
    "originalText": "quello che cambia",
    "fontSize": 16,
    "fontFamily": 1,
    "textAlign": "center",
    "verticalAlign": "middle",
-   "containerId": "re0135",
+   "containerId": "re0154",
    "lineHeight": 1.25,
    "autoResize": true
   }

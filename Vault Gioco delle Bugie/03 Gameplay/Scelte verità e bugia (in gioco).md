@@ -73,6 +73,19 @@ flowchart TD
     LA1 & LA2 --> B0
     B1 & B2 --> LEAF
 
+    subgraph CASA["A casa, la fine dell'atto 1 (senza Selene)"]
+        H0["La foglia all'albero: due foglie<br/>verità: <i>it's not too late</i><br/>bugie: <i>it won't last</i>"]:::effect
+        V0["Bussano: <i>I heard you. Walking around, all night.</i>"]:::place
+        V0 --> V1["I went somewhere. I think.<br/><i>You can tell me about it.</i>"]:::truth
+        V0 --> V2["I was asleep.<br/><i>...Okay. Sleep, then.</i>"]:::lie
+        V0 --> V3["Say nothing.<br/><i>Goodnight, Lethe.</i>"]:::none
+        PQ["Il quadro della foresta<br/>verità: notte blu, due foglie<br/>bugie: grigio, solo il rosso<br/>→ riporta nella foresta"]:::effect
+    end
+
+    LEAF --> H0
+    H0 --> V0
+    V1 & V2 & V3 --> PQ
+
     subgraph SEMPRE["Ogni volta che succede"]
         K0["Il cuore si spezza → ci si risveglia allo specchio<br/>Selene: <i>Don't do that again. Please.</i>"]:::place
         K0 --> K1["That hurt.<br/><i>I know. I felt it too.</i>"]:::truth

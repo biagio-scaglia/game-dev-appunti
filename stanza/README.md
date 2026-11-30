@@ -50,6 +50,8 @@ title/
 │                                "Talk to Someone" coi numeri d'aiuto
 ├── title_backdrop.gd            raggio di luna (con le nuvole che passano) e pulviscolo
 ├── title_figure.gd              Lethe di spalle nel raggio (solo se ci sono i suoi sprite)
+├── file_picker.gd               Continue: da quale file si riparte (il più recente in cima, dove sta
+│                                Lethe, il livello, il tempo; sotto il capitolo, verità e bugie)
 ├── settings_page.gd             le impostazioni: volume, musica, schermo intero, tremolio, velocità
 │                                del testo, cancellare i file
 ├── file_eraser.gd               cancellare un file, che non va come dovrebbe (il File 3 non si
@@ -149,6 +151,8 @@ fx/world_grey.gd                 il mondo che si svuota: con più bugie che veri
                                  grigio, restano solo i rossi
 prologue/
 ├── prologue.gd                  il regista del prologo nella stanza: il risveglio dopo la cutscene
+├── epilogue.gd                  la fine dell'atto 1 nella stanza: Selene non c'è, le cose dicono cose
+│                                nuove, bussano di nuovo, END OF ACT 1; il quadro aspetta la fine
 │                                (gli occhi che si aprono, un respiro, "Night."), lo specchio che
 │                                chiama quando chi bussava se n'è andato e Lethe ha guardato 5 cose
 │                                (la musica della stanza si spegne, parte quella dello specchio),

@@ -48,7 +48,7 @@ Per andare avanti serve **luce** (la verità) e il gesto **Aprire** → [[I gest
 4. ~~Buio, lanterne, occhi, il gesto Aprire.~~ **Fatto (26/11).**
 5. ~~Trappole, il masso, la pozza del Lete, la mappa nel menu.~~ **Fatto (26/11 e 30/11).**
 6. ~~Il Cervo Secco.~~ **Fatto (26/11).**
-7. La foglia e la fine del capitolo.
+7. ~~La foglia e la fine del capitolo.~~ **Fatto (30/11).**
 
 ## In gioco (passo 2)
 - **Si scende** dal buco tra le radici: un tonfo, il nero che si apre, la luce che scende dal buco.
@@ -144,6 +144,30 @@ di rovi al piede delle pareti è fitta e non si attraversa.
    Dall'altra parte la **Moon Pearl** (una luna in più): *"It waited."*
 Si risolve anche con sole bugie. Il codice: forest/zone_traps.gd, forest/zone_boulders.gd; i dati:
 SPIKES, CRUMBLE, BOULDERS, TREASURES.
+
+## In gioco (passo 7): la foglia, la fine dell'atto 1
+- **Si esce dalla caverna** dalle radici della prima stanza (*Under the Tree*), in alto a sinistra:
+  radici grosse che pendono come una scala, la luna che filtra da sopra. Con la foglia l'obiettivo
+  è *Climb back up the roots, under the tree*; sulla mappa l'uscita è una freccia.
+- **La foglia all'albero** (la radura): *"I brought it back."* La foglia sale e si attacca al ramo
+  accanto all'altra: due foglie, e un germoglio. Le ultime parole cambiano con la verità
+  (*"It's been a long time. ...But it's not too late."*, Selene: *"That's how it starts."*) o con
+  le bugie (*"Two leaves. ...It won't last."*). *"I want to go home."* Selene: *"Close your eyes.
+  The moon knows the way."* Il cartello *CHAPTER 1 - THE FOREST*.
+- **A casa, senza Selene** (l'epilogo, prologue/epilogue.gd): si risveglia nel letto, la stessa
+  notte. *"...Selene?"* Niente; la luna alla finestra sembra sbattere l'occhio, poi è solo la luna.
+  Terra sotto le unghie. La pianta del davanzale ha **una foglia nuova**; sulla parete c'è **un
+  quadro della foresta**. Le cose della stanza dicono cose nuove (diverse con verità o bugie):
+  la luna, il calendario, il poster, la foto, il vassoio (un biglietto nuovo: *"I heard you moving
+  tonight... I'm just glad."* oppure solo *"Please."*), le pagine (*"I'm sorry for not
+  answering."*), il letto (*"I'm not tired. ...And this time it's true."*). Guardate tre cose,
+  **bussano**: la voce l'ha sentita camminare tutta la notte. Si può dire la verità (*"I went
+  somewhere. There was a forest."*), mentire o tacere. Poi *END OF ACT 1*, e si resta in camera.
+- **Il quadro** (dopo l'atto) riporta nella foresta, davanti all'albero; con la verità è una notte
+  blu con le due foglie, con le bugie è grigio e restano solo i rossi. Dalla foresta **gli specchi**
+  (lo specchio della prima radura, la cornice d'argento) riportano a casa.
+Il codice: forest/forest_story.gd (chapter_end), prologue/epilogue.gd, main.gd (il quadro, la
+pianta), i dialoghi in forest, prologue e stanza.dialogue.
 
 ## In gioco (passo 5, la fine): la pozza del Lete e la mappa
 - **La pozza del Lete** sta nella stanza del cuore, sotto il cancello dell'arena: la tentazione più
