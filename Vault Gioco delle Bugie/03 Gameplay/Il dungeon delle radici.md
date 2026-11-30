@@ -46,7 +46,7 @@ Per andare avanti serve **luce** (la verità) e il gesto **Aprire** → [[I gest
 2. ~~Le stanze (dai dati, come la radura), la camera per stanza, le porte.~~ **Fatto (26/11).**
 3. ~~Porta chiusa e chiave, forziere, piastra, cancello di radici.~~ **Fatto (26/11).**
 4. ~~Buio, lanterne, occhi, il gesto Aprire.~~ **Fatto (26/11).**
-5. ~~Trappole, il masso~~ **fatto (26/11)**; la pozza del Lete e la mappa nel menu: da fare.
+5. ~~Trappole, il masso, la pozza del Lete, la mappa nel menu.~~ **Fatto (26/11 e 30/11).**
 6. ~~Il Cervo Secco.~~ **Fatto (26/11).**
 7. La foglia e la fine del capitolo.
 
@@ -144,6 +144,19 @@ di rovi al piede delle pareti è fitta e non si attraversa.
    Dall'altra parte la **Moon Pearl** (una luna in più): *"It waited."*
 Si risolve anche con sole bugie. Il codice: forest/zone_traps.gd, forest/zone_boulders.gd; i dati:
 SPIKES, CRUMBLE, BOULDERS, TREASURES.
+
+## In gioco (passo 5, la fine): la pozza del Lete e la mappa
+- **La pozza del Lete** sta nella stanza del cuore, sotto il cancello dell'arena: la tentazione più
+  forte arriva prima del cervo. Nera, ferma, non riflette niente (*"Not even her."*); accanto un
+  carillon dolce e un filo di nebbia (la cosa più bella del dungeon, apposta). Si beve dal bordo
+  (anche dal ruscello della prima radura, dopo la prima volta): cura tutto, la luce piena, e
+  **qualcosa si dimentica**, senza dirlo: le stanze della mappa tornano bianche (entrando, il nome
+  compare come la prima volta), oppure la prossima frase di Selene non c'è. La prima volta Selene:
+  *"See? Better."* Si contano i sorsi ("lethe_drinks") → [[Il Lete]].
+- **La mappa** (voce *Map* del menu): le stanze che Lethe ricorda, i passaggi, dove sta (un punto
+  che batte), il riposo, l'arena segnata di rosso finché il cervo c'è; quelle accanto solo come
+  contorno con "?". Nella foresta: *"There is no map of this place. Only the path."*
+Il codice: forest/zone_lethe.gd, menu/map_view.gd (i dati da forest_zone.gd, map_data()).
 
 ## In gioco (passo 6): il Cervo Secco
 Lo spirito dell'albero secco, la bugia *"It hasn't been that long"* con un corpo. **Di fronte**: la

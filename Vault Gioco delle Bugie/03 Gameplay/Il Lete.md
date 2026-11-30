@@ -24,6 +24,11 @@ sentire, smettere di ricordare, smettere di esserci. Non si mostra mai altro: il
 - Il gioco **non spiega** il prezzo: lo fa vedere. La prima volta la compagna dice solo *"See? Better."*
 - Bere conta per il finale: tanta acqua bevuta porta all'**oblio** → [[Route e finali]].
 
+## In gioco (capitolo 1)
+Si beve dal ruscello della prima radura (dopo la prima scelta con Selene) e dalla pozza del
+dungeon, sotto l'arena del cervo. Cura tutto; si dimenticano le stanze della mappa o la prossima
+frase di Selene (silenzio). Il carillon della pozza è dolce, apposta → [[Il dungeon delle radici]].
+
 ## Perché funziona
 - È una **tentazione meccanica** vera: nei momenti difficili (un boss, poca vita) bere è la via
   facile. Proprio come nella vita, la cosa che toglie il dolore subito toglie anche il resto.

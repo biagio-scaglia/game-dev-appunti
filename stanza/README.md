@@ -105,6 +105,9 @@ forest/
 │                                la terra che crolla (cede tutta insieme, si cade e si torna indietro)
 ├── zone_boulders.gd             i massi da spingere (la prima volta insieme a Selene); spinti sulla
 │                                terra che crolla ci sprofondano e fanno da ponte
+├── zone_lethe.gd                il Lete: bere (dal ruscello, dalle pozze) cura tutto e fa dimenticare
+│                                qualcosa (le stanze della mappa, una frase di Selene); le pozze
+│                                col carillon e la nebbia
 ├── zone_boss.gd                 il boss della zona: la scena d'entrata (le radici richiudono), la
 │                                barra, i rami, si ricomincia se Lethe cade, le due fini (libero o rotto)
 ├── zone_ambience.gd             l'aria sottoterra: la polvere, le gocce che cadono (anello e plip con
@@ -284,6 +287,8 @@ menu/
 ├── equip_view.gd                arma, corpo, accessorio, con l'anteprima dei parametri
 ├── status_view.gd               parametri, equipaggiamento, incantesimo, verità e bugie
 ├── lie_eyes.gd                  le bugie nello Stato: un filo spinato con gli occhi, uno aperto per bugia
+├── map_view.gd                  la mappa del dungeon: le stanze che Lethe ricorda, i passaggi, dove sta
+│                                lei, il riposo, l'arena; quelle accanto solo come contorno "?"
 ├── save_view.gd, save_store.gd  i 3 file di salvataggio (JSON in user://saves; si scrive in un .tmp
 │                                accanto e poi lo si sostituisce, così uno slot non resta mai a metà)
 ├── end_view.gd                  Game End: lo schermo si rompe e si torna al titolo
