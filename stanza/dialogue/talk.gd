@@ -202,9 +202,9 @@ func _on_finished(id: String) -> void:
 	# Un paio di frame di fisica: il tasto che chiude il dialogo non fa partire la magia.
 	# Il dialogo può aver fatto cambiare scena (il quadro, "Go home"): allora questo nodo non è
 	# più nell'albero, e non c'è niente da liberare.
-	var tree := get_tree()
-	if tree == null:
+	if not is_inside_tree():
 		return
+	var tree := get_tree()
 	await tree.physics_frame
 	await tree.physics_frame
 	if not is_inside_tree():

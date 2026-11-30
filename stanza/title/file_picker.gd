@@ -12,6 +12,7 @@ const SaveStore := preload("res://menu/save_store.gd")
 const SaveView := preload("res://menu/save_view.gd")
 const GameState := preload("res://menu/game_state.gd")
 const Sfx := preload("res://core/sfx.gd")
+const InputSetup := preload("res://core/input_setup.gd")
 const MOVE := preload("res://audio/ui_move.wav")
 const FONT := preload("res://ui/fonts/kenpixel_high_square.ttf")
 const BG := Color(0.03, 0.02, 0.05, 0.94)
@@ -30,6 +31,7 @@ var files := {}
 
 
 func _init() -> void:
+	InputSetup.ensure_actions()                    # "menu" (Esc) per chiudere: il titolo non l'ha ancora
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
