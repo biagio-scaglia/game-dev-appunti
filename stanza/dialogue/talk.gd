@@ -200,7 +200,15 @@ func _on_finished(id: String) -> void:
 	visits[id] = seen(id) + 1
 	box = null
 	# Un paio di frame di fisica: il tasto che chiude il dialogo non fa partire la magia.
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	hero.set(&"frozen", false)
+	# Il dialogo può aver fatto cambiare scena (il quadro, "Go home"): allora questo nodo non è
+	# più nell'albero, e non c'è niente da liberare.
+	var tree := get_tree()
+	if tree == null:
+		return
+	await tree.physics_frame
+	await tree.physics_frame
+	if not is_inside_tree():
+		return
+	if not hero.get(&"scripted"):                 # un viaggio la guida: resta ferma
+		hero.set(&"frozen", false)
 	talk_finished.emit(id)
