@@ -140,7 +140,7 @@ func hurt(amount: int, kind: StringName, from: Vector2) -> int:
 	last_kind = kind
 	var dmg := super(amount, kind, from)
 	_stagger = 0.0                                    # un boss non si scompone: la carica continua
-	if not dead and phase == 1 and hp <= max_hp / 2:
+	if not dead and phase == 1 and hp * 2 <= max_hp:
 		phase = 2
 		_enter(State.ROAR, ROAR_TIME)
 		phase_changed.emit()

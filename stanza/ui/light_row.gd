@@ -32,8 +32,8 @@ class Moon extends Node2D:
 			queue_redraw()
 
 	func _draw() -> void:
-		var size := Vector2(SHAPE[0].length(), SHAPE.size()) * PX
-		var origin := -size / 2.0
+		var shape_size := Vector2(SHAPE[0].length(), SHAPE.size()) * PX
+		var origin := -shape_size / 2.0
 		for pass_shadow in [true, false]:
 			for y in SHAPE.size():
 				var row: String = SHAPE[y]

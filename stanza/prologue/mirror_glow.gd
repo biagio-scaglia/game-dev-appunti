@@ -68,6 +68,7 @@ static func crack_blocks(angle: float, length: float) -> Array[Vector2]:
 	var side := dir.orthogonal()
 	var steps := int(length / 2.0)
 	for i in steps:
+		@warning_ignore("integer_division")
 		var wobble := side * (2.0 if (i / 3) % 2 == 0 else -2.0) * minf(1.0, i / 4.0)
 		var p := (dir * i * 2.0 + wobble) / 2.0
 		out.append(p.floor() * 2.0)

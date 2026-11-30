@@ -34,9 +34,9 @@ class Bar extends Node2D:
 		draw_rect(Rect2(left - Vector2(4, 4), Vector2(WIDTH + 8, HEIGHT + 8)), Color(0, 0, 0, 0.5))
 		draw_rect(Rect2(left - Vector2(2, 2), Vector2(WIDTH + 4, HEIGHT + 4)), edge)
 		draw_rect(Rect2(left, Vector2(WIDTH, HEIGHT)), BACK)
-		var trail := floorf(WIDTH * b.trail / 2.0) * 2.0
+		var trail_w := floorf(WIDTH * b.trail / 2.0) * 2.0
 		var fill := floorf(WIDTH * b.ratio / 2.0) * 2.0
-		draw_rect(Rect2(left, Vector2(trail, HEIGHT)), TRAIL)
+		draw_rect(Rect2(left, Vector2(trail_w, HEIGHT)), TRAIL)
 		draw_rect(Rect2(left, Vector2(fill, HEIGHT)), FILL)
 		draw_rect(Rect2(left, Vector2(fill, 2)), FILL.lightened(0.35))     # la luce sopra
 

@@ -3,7 +3,9 @@ extends VBoxContainer
 ## cuore. Una pagina dice cosa scrivere nella barra d'aiuto (`described`) e quando si è
 ## scelto qualcosa che non si può (`denied`: la reazione la decide menu_reactions.gd).
 
+@warning_ignore("unused_signal")
 signal described(text: String)
+@warning_ignore("unused_signal")
 signal denied(text: String)
 
 const Style := preload("menu_style.gd")

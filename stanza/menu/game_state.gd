@@ -53,6 +53,7 @@ func _init() -> void:
 ## "01:02:05" da 3725 secondi.
 static func format_time(seconds: float) -> String:
 	var s := int(seconds)
+	@warning_ignore("integer_division")
 	return "%02d:%02d:%02d" % [s / 3600, s / 60 % 60, s % 60]
 
 
@@ -127,6 +128,7 @@ func sword_stage() -> int:
 
 ## Quanto taglia in più la spada per il livello (uno ogni due livelli, dal 3).
 func attack_bonus() -> int:
+	@warning_ignore("integer_division")
 	return (level - 1) / 2
 
 
@@ -230,7 +232,7 @@ func give(item_id: String) -> void:
 		equipped[slot] = item_id
 
 
-func to_save(position: Vector2, sword_stage: int) -> Dictionary:
+func to_save(position: Vector2, stage: int) -> Dictionary:
 	return {
 		"version": SAVE_VERSION,
 		"play_time": play_time,
@@ -251,7 +253,7 @@ func to_save(position: Vector2, sword_stage: int) -> Dictionary:
 		"level": level,
 		"xp": xp,
 		"position": [position.x, position.y],
-		"sword_stage": sword_stage,
+		"sword_stage": stage,
 		"saved_at": int(Time.get_unix_time_from_system()),
 	}
 

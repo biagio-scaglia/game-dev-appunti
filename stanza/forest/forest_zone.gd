@@ -358,15 +358,15 @@ func map_data() -> Dictionary:
 		var touching := rooms_out.filter(func(r): return (r["rect"] as Rect2i).intersects(cut))
 		if touching.size() == 2:
 			doors.append([touching[0]["id"], touching[1]["id"], Vector2(cut.get_center())])
-	var rest: Variant = null
+	var rest_at: Variant = null
 	for sprite in thing_nodes():
 		if sprite.get_meta(&"tile") in ZoneCombat.REST_TILES:
-			rest = sprite.position / TILE - Vector2(0, 0.5)
+			rest_at = sprite.position / TILE - Vector2(0, 0.5)
 	var exit_at: Variant = null
 	for e in layout_value("EXITS"):
 		exit_at = Vector2((e[0] as Rect2i).get_center())
 	return {"rooms": rooms_out, "doors": doors, "current": String(rooms.current) if rooms else "", "exit": exit_at,
-		"hero": hero.global_position / TILE, "rest": rest, "boss_room": layout_value("BOSS_ROOM", ""),
+		"hero": hero.global_position / TILE, "rest": rest_at, "boss_room": layout_value("BOSS_ROOM", ""),
 		"boss_alive": not state.flag("deer_defeated")}
 
 
@@ -478,10 +478,10 @@ func _on_exit(body: Node, exit: Area2D = null) -> void:
 func travel(to_zone: String, entry: String) -> void:
 	hero.set(&"frozen", true)
 	hero.set(&"scripted", true)
-	var tr := RouteTransition.start(get_tree(), told_truth())   # la verità: dolce; le bugie: spirale
+	var fade := RouteTransition.start(get_tree(), told_truth())   # la verità: dolce; le bugie: spirale
 	create_tween().tween_property(music, "volume_db", -30.0, RouteTransition.LEAVE)
-	await tr.leave()
-	tr.arrive()                                 # dall'altra parte (sta sulla radice: sopravvive)
+	await fade.leave()
+	fade.arrive()                                 # dall'altra parte (sta sulla radice: sopravvive)
 	var data_out: Dictionary = state.to_save(Vector2.ZERO, int(hero.get("sword_stage")))
 	data_out["zone"] = to_zone
 	data_out["entry"] = entry
@@ -496,12 +496,12 @@ func travel(to_zone: String, entry: String) -> void:
 func go_home(entry := "painting") -> void:
 	hero.set(&"frozen", true)
 	hero.set(&"scripted", true)
-	var tr := RouteTransition.start(get_tree(), told_truth())
+	var fade := RouteTransition.start(get_tree(), told_truth())
 	create_tween().tween_property(music, "volume_db", -30.0, RouteTransition.LEAVE)
-	await tr.leave()
+	await fade.leave()
 	if entry == "chapter_end":                  # la fine del capitolo: il cartello, sul buio
-		await tr.card(story.CHAPTER_TITLE, "Two leaves." if told_truth() else "Two leaves. For now.")
-	tr.arrive()
+		await fade.card(story.CHAPTER_TITLE, "Two leaves." if told_truth() else "Two leaves. For now.")
+	fade.arrive()
 	state.place = Main.ROOM_PLACE
 	var data_out: Dictionary = state.to_save(Vector2.ZERO, int(hero.get("sword_stage")))
 	data_out["entry"] = entry

@@ -47,8 +47,8 @@ func refresh(map_data: Dictionary) -> void:
 	if not rooms.is_empty():
 		var seen := rooms.filter(func(r): return r["seen"]).size()
 		var here := rooms.filter(func(r): return r["id"] == data.get("current", ""))
-		var name: String = here[0]["name"] if not here.is_empty() and here[0]["seen"] else "???"
-		caption.text = "%s     %d / %d" % [name, seen, rooms.size()]
+		var room_name: String = here[0]["name"] if not here.is_empty() and here[0]["seen"] else "???"
+		caption.text = "%s     %d / %d" % [room_name, seen, rooms.size()]
 	queue_redraw()
 
 

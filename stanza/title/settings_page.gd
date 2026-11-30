@@ -12,6 +12,7 @@ extends Control
 
 signal closed
 ## Un file è stato cancellato (il titolo ricontrolla "Continue").
+@warning_ignore("unused_signal")
 signal file_erased(slot: int)
 
 const HeartMenu := preload("res://ui/heart_menu.gd")

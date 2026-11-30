@@ -36,8 +36,8 @@ static func has_flag(key: String) -> bool:
 	return bool(config.get_value(SECTION, key, false))
 
 
-static func set_flag(key: String, value := true) -> void:
-	_write(SECTION, key, value)
+static func set_flag(key: String, on := true) -> void:
+	_write(SECTION, key, on)
 
 
 static func erase() -> void:

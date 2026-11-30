@@ -23,13 +23,13 @@ var _beat_left := 0.0
 
 
 func _init() -> void:
-	var size := Vector2(HEART.get_width() / 2.0, HEART.get_height())
+	var frame_size := Vector2(HEART.get_width() / 2.0, HEART.get_height())
 	for i in 2:
 		var frame := AtlasTexture.new()
 		frame.atlas = HEART
-		frame.region = Rect2(Vector2(size.x * i, 0), size)
+		frame.region = Rect2(Vector2(frame_size.x * i, 0), frame_size)
 		heart_frames.append(frame)
-	var empty := Image.create_empty(int(size.x), int(size.y), false, Image.FORMAT_RGBA8)
+	var empty := Image.create_empty(int(frame_size.x), int(frame_size.y), false, Image.FORMAT_RGBA8)
 	_blank = ImageTexture.create_from_image(empty)
 
 

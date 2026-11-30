@@ -73,17 +73,17 @@ class Eye extends Node2D:
 	var openness := 0.0
 	var target := 0.0
 	var _blink := 0.0
-	var _wait := 2.0
+	var _next_blink := 2.0
 
 	func _ready() -> void:
-		_wait = randf_range(1.0, 3.5)
+		_next_blink = randf_range(1.0, 3.5)
 
 	func _process(delta: float) -> void:
 		openness = move_toward(openness, target, delta * (1.4 if target > openness else 4.0))
-		_wait -= delta
-		if _wait <= 0.0 and openness > 0.9:
+		_next_blink -= delta
+		if _next_blink <= 0.0 and openness > 0.9:
 			_blink = 0.12
-			_wait = randf_range(1.5, 4.0)
+			_next_blink = randf_range(1.5, 4.0)
 		_blink = maxf(0.0, _blink - delta)
 		queue_redraw()
 

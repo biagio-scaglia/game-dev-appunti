@@ -132,13 +132,13 @@ func _show_lit(id: String, now := false) -> void:
 	fire.sound = zone.sound
 	fire.position = FLAME_AT
 	sprite.add_child(fire)
-	var light := RoomFx.attach(zone, zone.data["tiles"]["root_lantern_lit"], ZoneDressing.thing_rect(sprite).position)
+	var glow := RoomFx.attach(zone, zone.data["tiles"]["root_lantern_lit"], ZoneDressing.thing_rect(sprite).position)
 	if now:
 		fire.ignite()
-		if light:                                # la vampata: la luce si gonfia e torna
-			var energy := light.energy
-			light.energy = energy * 3.0
-			light.create_tween().tween_property(light, "energy", energy, 0.9).set_trans(Tween.TRANS_SINE)
+		if glow:                                # la vampata: la luce si gonfia e torna
+			var energy := glow.energy
+			glow.energy = energy * 3.0
+			glow.create_tween().tween_property(glow, "energy", energy, 0.9).set_trans(Tween.TRANS_SINE)
 
 
 ## Dai dialoghi, quando Lethe non ha più la magia: Selene accende la lanterna spenta più

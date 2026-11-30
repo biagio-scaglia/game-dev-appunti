@@ -60,10 +60,10 @@ var material: ShaderMaterial
 
 
 static func start(tree: SceneTree, by_truth: bool) -> CanvasLayer:
-	var tr: CanvasLayer = load("res://fx/route_transition.gd").new()
-	tr.truth = by_truth
-	tree.root.add_child(tr)
-	return tr
+	var fade: CanvasLayer = load("res://fx/route_transition.gd").new()
+	fade.truth = by_truth
+	tree.root.add_child(fade)
+	return fade
 
 
 func _init() -> void:

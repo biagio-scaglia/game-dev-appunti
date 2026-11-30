@@ -29,19 +29,19 @@ func _ready() -> void:
 
 
 ## Divide `title` intorno a `hidden` (es. "ALETHEIA", "LETHE" -> "A", "LETHE", "IA").
-func setup(title: String, hidden: String) -> void:
-	var parts := split(title, hidden)
+func setup(title: String, secret: String) -> void:
+	var parts := split(title, secret)
 	before.text = parts[0]
 	word.text = parts[1]
 	after.text = parts[2]
 
 
 ## [prima, nome, dopo]. Se il nome non c'è: ["", titolo, ""].
-static func split(title: String, hidden: String) -> PackedStringArray:
-	var at := title.find(hidden) if hidden != "" else -1
+static func split(title: String, secret: String) -> PackedStringArray:
+	var at := title.find(secret) if secret != "" else -1
 	if at < 0:
 		return PackedStringArray(["", title, ""])
-	return PackedStringArray([title.left(at), hidden, title.substr(at + hidden.length())])
+	return PackedStringArray([title.left(at), secret, title.substr(at + secret.length())])
 
 
 func full_text() -> String:

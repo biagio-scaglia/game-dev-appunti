@@ -52,6 +52,7 @@ static func shiver_offset(index: int, time: float) -> Vector2:
 	var n := noise(index, int(time * SHIVER_FPS), 3)
 	if n % SHIVER_EVERY != 0:
 		return Vector2.ZERO
+	@warning_ignore("integer_division")
 	return Vector2((n / 4) % 3 - 1, (n / 12) % 3 - 1)
 
 
