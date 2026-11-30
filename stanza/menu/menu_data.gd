@@ -9,6 +9,7 @@ const COMMANDS := [
 	[&"spells", "Spells", "Your spells. Choose the one you cast with Q."],
 	[&"equip", "Equip", "Change what Lethe holds and wears."],
 	[&"status", "Status", "Lethe's stats, equipment and spell."],
+	[&"map", "Map", "The rooms she remembers, down here."],
 	[&"save", "Save", "Save your progress to a file."],
 	[&"load", "Load", "Continue from a saved file."],
 	[&"end", "Game End", "Return to the title screen."],

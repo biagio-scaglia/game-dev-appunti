@@ -17,6 +17,7 @@ extends Node2D
 ## - zone_traps.gd ("Traps"): le spine di radice a tempo e la terra che crolla (passo 5);
 ## - zone_boulders.gd ("Boulders"): i massi da spingere (insieme a Selene);
 ## - zone_boss.gd ("Boss"): il boss della zona, la scena, la barra, la fine (passo 6);
+## - zone_lethe.gd ("Lethe"): bere dal Lete (cura tutto, dimentica qualcosa), le pozze;
 ## - forest_story.gd ("Story"): la regia del capitolo (scene, Selene, obiettivi);
 ## - qui: il buio, Lethe e la camera (per stanze nei dungeon: core/room_camera.gd), la musica,
 ##   il menu di pausa, i dialoghi, l'interfaccia, i passaggi tra le zone.
@@ -57,6 +58,7 @@ const ZoneAmbience := preload("zone_ambience.gd")
 const ZoneTraps := preload("zone_traps.gd")
 const ZoneBoulders := preload("zone_boulders.gd")
 const ZoneBoss := preload("zone_boss.gd")
+const ZoneLethe := preload("zone_lethe.gd")
 const Zones := preload("zones.gd")
 const ForestStory := preload("forest_story.gd")
 const HERO := preload("res://characters/protagonista/protagonista.tscn")
@@ -109,6 +111,8 @@ var traps: Node
 var boulders: Node
 ## Il boss (il Cervo Secco).
 var boss: Node
+## Il Lete: bere, dimenticare.
+var lethe: Node
 ## La regia del capitolo: le scene, Selene e le sue battute.
 var story: Node
 ## Selene, la compagna (dopo che è scesa dalla luna: la crea la regia).
@@ -169,6 +173,11 @@ func _ready() -> void:
 	_add_menu()
 	_add_talk()
 	_add_ui()
+	lethe = ZoneLethe.new()
+	lethe.name = "Lethe"
+	add_child(lethe)
+	lethe.setup(self)
+	talk.extra_states.append(lethe)            # i dialoghi del Lete: drink_lethe(), lethe_drinks()
 	light = ZoneLight.new()
 	light.name = "Light"
 	add_child(light)
@@ -251,6 +260,7 @@ func _add_menu() -> void:
 	pause_menu.setup(state, hero, music)
 	pause_menu.closed.connect(sync_abilities)
 	pause_menu.loaded.connect(Main.resume_save)
+	pause_menu.map_source = map_data
 	sync_abilities()
 
 
@@ -330,6 +340,30 @@ func start_position(entry: String, same_zone: bool) -> Vector2:
 
 func thing_nodes() -> Array[Sprite2D]:
 	return ZoneDressing.thing_nodes(world)
+
+
+## La mappa per il menu (menu/map_view.gd): le stanze (viste o no), i passaggi tra loro (le
+## porte scavate che toccano due stanze), dove sta Lethe, il riposo, l'arena del boss.
+## Fuori dai posti a stanze è vuota.
+func map_data() -> Dictionary:
+	var rooms_out := []
+	for r in layout_value("ROOMS"):
+		rooms_out.append({"id": String(r[0]), "name": String(r[1]), "rect": r[2], "seen": state.flag("room_" + String(r[0]))})
+	if rooms_out.is_empty():
+		return {}
+	var doors := []
+	for c in layout_value("CARVE"):
+		var cut := Rect2i(c[0], c[1], c[2] - c[0] + 1, c[3] - c[1] + 1)
+		var touching := rooms_out.filter(func(r): return (r["rect"] as Rect2i).intersects(cut))
+		if touching.size() == 2:
+			doors.append([touching[0]["id"], touching[1]["id"], Vector2(cut.get_center())])
+	var rest: Variant = null
+	for sprite in thing_nodes():
+		if sprite.get_meta(&"tile") in ZoneCombat.REST_TILES:
+			rest = sprite.position / TILE - Vector2(0, 0.5)
+	return {"rooms": rooms_out, "doors": doors, "current": String(rooms.current) if rooms else "",
+		"hero": hero.global_position / TILE, "rest": rest, "boss_room": layout_value("BOSS_ROOM", ""),
+		"boss_alive": not state.flag("deer_defeated")}
 
 
 ## Le cose con cui si parla: i tile in TALKS, il ruscello del Lete, e porte, scatole e

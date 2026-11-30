@@ -5,8 +5,9 @@ extends CanvasLayer
 ## d'aiuto (cosa fa quello che si guarda, e quali tasti usare).
 ##
 ## Questo script tiene insieme i pezzi e decide quale pagina si vede. Il resto sta altrove:
-## - le pagine: party_view, items_view, spells_view, equip_view, status_view, save_view,
-##   end_view (le liste estendono menu_page.gd);
+## - le pagine: party_view, items_view, spells_view, equip_view, status_view, map_view,
+##   save_view, end_view (le liste estendono menu_page.gd); la mappa la disegna map_view.gd
+##   dai dati di chi ospita il menu (map_source);
 ## - cosa non va: menu_glitcher.gd (scritte guaste), menu_ambience.gd (bussano, sussurri,
 ##   respiri), menu_reactions.gd (il "no" e gli eventi dopo un salvataggio),
 ##   menu_backdrop.gdshader (il gioco grigio dietro), fx/screen_shatter.gd (Game End).
@@ -25,6 +26,7 @@ const GameState := preload("game_state.gd")
 const SaveStore := preload("save_store.gd")
 const InputSetup := preload("res://core/input_setup.gd")
 const ScreenShatter := preload("res://fx/screen_shatter.gd")
+const MapView := preload("map_view.gd")
 
 ## Una volta su tante, aprendo il menu, il ritratto di Lethe è di spalle.
 const AWAY_CHANCE := 0.125
@@ -44,6 +46,10 @@ const MESSAGE_TIME := 1.6
 @onready var help_label: Label = %HelpLabel
 @onready var keys_label: Label = %KeysLabel
 @onready var party: VBoxContainer = %PartyView
+## La mappa (creata qui, accanto alle altre pagine) e chi le dà i dati: una funzione che
+## ritorna il dizionario di forest_zone.gd map_data(). Senza: "niente mappa".
+var map_view: Control
+var map_source: Callable
 @onready var status_view: VBoxContainer = %StatusView
 @onready var items_view: VBoxContainer = %ItemsView
 @onready var spells_view: VBoxContainer = %SpellsView
@@ -77,6 +83,10 @@ var _message_tween: Tween
 func _ready() -> void:
 	InputSetup.ensure_actions()
 	visible = false
+	map_view = MapView.new()
+	map_view.name = "MapView"
+	map_view.visible = false
+	status_view.get_parent().add_child(map_view)
 	root.theme = Style.theme()
 	message.hide()
 	for label in [time_label, help_label, keys_label]:
@@ -238,6 +248,9 @@ func _on_command(id: StringName) -> void:
 			equip_view.enter()
 		&"status":
 			_help("Everything about Lethe, at a glance.", Data.KEYS_VIEW)
+		&"map":
+			map_view.refresh(map_source.call() if map_source.is_valid() else {})
+			_help("The rooms she remembers, down here.", Data.KEYS_VIEW)
 		&"save", &"load":
 			save_view.refresh(id)
 			save_view.enter()
@@ -245,7 +258,7 @@ func _on_command(id: StringName) -> void:
 		&"end":
 			end_view.enter()
 			_help("Unsaved progress will be lost.")
-	if id != &"status":
+	if id not in [&"status", &"map"]:
 		keys_label.text = Data.KEYS_PAGE
 
 
@@ -255,6 +268,7 @@ func _show(new_view: StringName) -> void:
 		_refresh()   # quello che si è cambiato in una pagina si vede subito
 	party.visible = view == &""
 	status_view.visible = view == &"status"
+	map_view.visible = view == &"map"
 	items_view.visible = view == &"items"
 	spells_view.visible = view == &"spells"
 	equip_view.visible = view == &"equip"
