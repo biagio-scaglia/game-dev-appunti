@@ -34,7 +34,9 @@ const RouteTransition := preload("fx/route_transition.gd")
 const ROOM_PLACE := "Her Room"
 ## Il quadro della foresta (dopo il capitolo 1): dove sta sulla parete, e la cella della
 ## pianta col germoglio.
-const PAINTING_CELL := Vector2i(11, 0)
+## Il quadro sta tra il calendario e la porta, dove il pavimento davanti è libero (sopra la
+## scrivania il mobile stava in mezzo: Lethe arrivava dentro il PC e lo raggiungeva solo di sbieco).
+const PAINTING_CELL := Vector2i(15, 0)
 const PLANT_CELL := Vector2i(7, 2)
 const PAINTING_ENTRY := "painting"
 
@@ -121,9 +123,9 @@ func painting_rect() -> Rect2:
 	return Rect2(Vector2(PAINTING_CELL) * size, Vector2(2, 2) * size)
 
 
-## Dove sta Lethe arrivando dal quadro: sul pavimento, sotto.
+## Dove sta Lethe arrivando dal quadro: sul pavimento, subito sotto, già davanti al quadro.
 func painting_front() -> Vector2:
-	return room.position + room.floor_layer.map_to_local(PAINTING_CELL + Vector2i(1, 3))
+	return room.position + room.floor_layer.map_to_local(PAINTING_CELL + Vector2i(1, 2))
 
 
 ## Per i dialoghi: l'atto 1 è finito (dopo l'epilogo il quadro si apre).
@@ -145,10 +147,10 @@ func told_truth() -> bool:
 func enter_painting() -> void:
 	hero.set(&"frozen", true)
 	hero.set(&"scripted", true)
-	var tr := RouteTransition.start(get_tree(), told_truth())   # la verità: dolce; le bugie: spirale
+	var fade := RouteTransition.start(get_tree(), told_truth())   # la verità: dolce; le bugie: spirale
 	create_tween().tween_property(music, "volume_db", -30.0, RouteTransition.LEAVE)
-	await tr.leave()
-	tr.arrive()
+	await fade.leave()
+	fade.arrive()
 	state.place = "The Forest"
 	var data := state.to_save(Vector2.ZERO, int(hero.get("sword_stage")))
 	data["zone"] = "tree"

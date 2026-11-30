@@ -157,6 +157,19 @@ func test_il_quadro_dice_com_e_andata() -> void:
 	assert_eq(lies.painting_tile(), "forest_painting_lie", "con le bugie: grigio, solo il rosso")
 
 
+func test_dal_quadro_si_arriva_sul_pavimento_libero_e_ci_si_parla_di_fronte() -> void:
+	var main := await _room({"chapter1_done": true}, {"entry": Main.PAINTING_ENTRY})
+	var RoomThings := preload("res://world/room_things.gd")
+	var Layout := preload("res://world/room_layout.gd")
+	var feet: Vector2 = main.hero.global_position - main.room.global_position
+	for thing in RoomThings.build(main.room.data, PackedStringArray(Layout.OBJECTS.map(func(o): return o[0]))):
+		assert_false(thing["rect"].has_point(feet), "non dentro: " + thing["id"])
+	for col in [Main.PAINTING_CELL.x, Main.PAINTING_CELL.x + 1]:
+		var below := (Vector2(col, Main.PAINTING_CELL.y + 2) + Vector2(0.5, 0.5)) * TILE
+		assert_eq(RoomThings.in_front(main.talk.things, below, Vector2.UP), "forest_painting",
+			"di fronte, dalla colonna %d" % col)
+
+
 func test_prima_del_capitolo_niente_quadro() -> void:
 	var main := await _room()
 	var ids: Array = main.talk.things.map(func(t): return t["id"])
