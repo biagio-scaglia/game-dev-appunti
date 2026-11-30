@@ -9,6 +9,10 @@
 # Alla fine del prologo lo specchio chiama (prologue/prologue.gd): mirror_calling = brilla,
 # call_visits = quante volte Lethe ha già detto "non ancora", pull_sheet() = la caduta.
 ~ covered_mirror
+if flag("chapter1_done")
+	The sheet is back over the mirror. She doesn't remember putting it back.
+	The corner is still uncovered. It's just glass now. Her own tired eye.
+	=> END
 if mirror_calling
 	if call_visits == 0
 		The uncovered corner is glowing. Not with any light from this room.
@@ -38,12 +42,31 @@ else
 => END
 
 ~ wall_calendar
-Days crossed out, one by one, up to a circled day.
-After that, [glitch]nothing[/glitch].
-Lethe: I stopped counting.
+if flag("chapter1_done")
+	The circled day. After it, nothing. Still nothing.
+	Lethe: It felt like days, down there. Here it's still the same night.
+	if told_truth()
+		Lethe: ...Maybe tomorrow I'll cross one out. Just one.
+	else
+		Lethe: Nothing happened. Like always. [#wrong]
+else
+	Days crossed out, one by one, up to a circled day.
+	After that, [glitch]nothing[/glitch].
+	Lethe: I stopped counting.
 => END
 
 ~ food_tray
+if flag("chapter1_done") and told_truth()
+	The tray by the door. The food is still warm. There's a new note under the cup.
+	"I heard you moving tonight. Walking around. I'm not going to ask. I'm just glad."
+	Lethe: ...
+	She eats a little. Just a little. It tastes like something.
+	=> END
+if flag("chapter1_done")
+	The same tray. A new note, shorter than the others.
+	"Please."
+	Lethe: ...Later. [#wrong]
+	=> END
 if seen("food_tray") == 0
 	A tray by the door. The food is cold. Untouched.
 	There's a note under the cup, with a little heart in the corner.
@@ -59,6 +82,35 @@ else
 # Quando bussano (world/door_knock.gd): knocking = c'è qualcuno, knock_over = è già
 # successo, answer() = chi bussava se ne va.
 ~ door
+if knocking and flag("chapter1_done")
+	Someone is knocking. Softly. The light under the door, the shadow of two feet.
+	Voice: Lethe? ...I heard you. Walking around, all night.
+	if told_truth()
+		Voice: It sounded like... like you were going somewhere.
+	- I went somewhere. I think.
+		Lethe: I went somewhere. ...I think. There was a forest.
+		Voice: ...A forest.
+		Voice: Okay. You can tell me about it. Whenever you want. I'm right here.
+		set truth += 1
+	- I was asleep.
+		Lethe: I was asleep. Just dreaming. [#wrong]
+		Voice: ...Okay. Sleep, then.
+		set lies += 1
+	- Say nothing.
+		Lethe: ...
+		Voice: ...Goodnight, Lethe.
+	do answer()
+	Footsteps. They stop, halfway down the hall. Then they go on.
+	if told_truth()
+		The hall light stays on.
+	=> END
+if flag("act1_knock_over") and not knocking
+	The light under the door is gone.
+	if told_truth()
+		Lethe: ...The hall light's still on. They left it on.
+	else
+		Lethe: [flicker]They'll come back tomorrow.[/flicker] They always do.
+	=> END
 if knocking
 	Someone is knocking. A thin line of light under the door, and the shadow of two feet.
 	Voice: Lethe? ...Are you awake?
@@ -85,34 +137,68 @@ else
 => END
 
 ~ nightstand
-A photo frame, face down.
-Lethe: Leave it like that.
+if flag("chapter1_done")
+	The photo, still face down. She touches the frame.
+	It's warm. Like the bark of the tree, at the end.
+	if told_truth()
+		Lethe: ...Not yet. But soon. Maybe.
+	else
+		Lethe: Leave it. It's better like that. [#wrong]
+else
+	A photo frame, face down.
+	Lethe: Leave it like that.
 => END
 
 ~ paper_balls
-Crumpled pages. Every one starts the same way: "[flicker]I'm sorry for[/flicker]"
-Lethe: For what? I never get past that line.
+if flag("chapter1_done")
+	The crumpled pages. One of them is open now, smoothed flat.
+	"I'm sorry for" ...and then, in the same pen, two more words: "not answering."
+	Lethe: ...When did I write that?
+else
+	Crumpled pages. Every one starts the same way: "[flicker]I'm sorry for[/flicker]"
+	Lethe: For what? I never get past that line.
 => END
 
 ~ dead_plant
-A plant nobody has watered in months.
-Lethe: It was green, once. [flicker]Wasn't it?[/flicker]
+if flag("chapter1_done")
+	The same dry plant. But at the top, one small leaf. New. Very green.
+	Lethe: ...You too?
+else
+	A plant nobody has watered in months.
+	Lethe: It was green, once. [flicker]Wasn't it?[/flicker]
 => END
 
 ~ window
-The moon, between the curtains.
-Lethe: Out there, everything keeps going.
+if flag("chapter1_done")
+	The moon, between the curtains. Smaller than it was down there.
+	Lethe: ...Selene? Are you in there?
+	The moon doesn't answer. But it doesn't look away, either.
+else
+	The moon, between the curtains.
+	Lethe: Out there, everything keeps going.
 => END
 
 ~ wall_poster
-A poster of a magical girl. Her favourite, once.
-Lethe: She never ran away from anything.
+if flag("chapter1_done")
+	The magical girl, her wand up. A light at the end of it.
+	if told_truth()
+		Lethe: ...I did that. With my hands. Down there, it was real.
+	else
+		Lethe: She never had to cut anything to get home.
+else
+	A poster of a magical girl. Her favourite, once.
+	Lethe: She never ran away from anything.
 => END
 
 ~ console
-The console is still warm.
-Lethe: One more game. Then I'll sleep. [#wrong]
-She says that every night.
+if flag("chapter1_done")
+	The console is off. Cold.
+	Lethe: ...I didn't play tonight.
+	Lethe: Huh.
+else
+	The console is still warm.
+	Lethe: One more game. Then I'll sleep. [#wrong]
+	She says that every night.
 => END
 
 ~ cushion
@@ -120,18 +206,33 @@ A cushion, pressed flat. Someone has sat here for a long time.
 => END
 
 ~ desk_pc
-The screen glows. Unread messages pile up in a corner.
-Lethe: I'll answer [glitch]tomorrow[/glitch].
+if flag("chapter1_done")
+	The screen glows. The unread messages. One more than before.
+	Lethe: ...Not tonight.
+	She doesn't say "tomorrow". That's something.
+else
+	The screen glows. Unread messages pile up in a corner.
+	Lethe: I'll answer [glitch]tomorrow[/glitch].
 => END
 
 ~ bed
-The bed is unmade.
-Lethe: I'm not tired. [#wrong]
+if flag("chapter1_done")
+	The bed, still unmade. Her pillow smells like the forest, faintly.
+	Lethe: I'm not tired.
+	Lethe: ...And this time it's true.
+else
+	The bed is unmade.
+	Lethe: I'm not tired. [#wrong]
 => END
 
 ~ shelf
-Little heroines on the shelf, all facing the room.
-Lethe: Stop looking at me like that.
+if flag("chapter1_done")
+	The little heroines on the shelf, all facing the room.
+	One of them is holding something she wasn't holding before. A tiny white leaf, painted on.
+	Lethe: ...Okay. You can look.
+else
+	Little heroines on the shelf, all facing the room.
+	Lethe: Stop looking at me like that.
 => END
 
 ~ clothes
@@ -140,4 +241,21 @@ A jacket, thrown on the floor. It hasn't been outside in a long time.
 
 ~ trash_bag
 A trash bag, tied shut. Nobody takes it out.
+=> END
+
+# Il quadro della foresta (dopo il capitolo 1): com'è andata, e una porta per tornarci.
+~ forest_painting
+if told_truth()
+	A painting of a forest at night. The trees are full of moonlight.
+	In the middle, a white tree with two green leaves. In the sky, a little curved moon.
+else
+	A painting of a forest, all in grey. The only colour left is red: the berries, and the eyes between the roots.
+	The white tree in the middle is very small.
+Lethe: It's still there. ...Waiting.
+if not act_done()
+	Lethe: Not yet. Something in here is different. I want to see what.
+	=> END
+- Step into the painting.
+	do enter_painting()
+- Not now.
 => END

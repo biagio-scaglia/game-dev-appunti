@@ -85,21 +85,23 @@ func test_ogni_cue_e_una_cosa_della_stanza() -> void:
 		ids.append(entry[0])
 	var cues := DIALOGUE.get_cues()
 	assert_true(cues.size() >= 10, "ci sono i dialoghi")
+	# Le cose che la stanza mette da codice (main.gd): il quadro della foresta, dopo il capitolo 1.
+	var added := ["forest_painting"]
 	for cue in cues:
-		assert_true(cue in ids, "il cue %s è un oggetto della stanza" % cue)
+		assert_true(cue in ids or cue in added, "il cue %s è un oggetto della stanza" % cue)
 	# Le cose che raccontano (il vault) devono avere qualcosa da dire.
 	for id in ["covered_mirror", "wall_calendar", "food_tray", "nightstand", "paper_balls",
 			"dead_plant", "window", "wall_poster", "console", "door"]:
 		assert_true(id in cues, "%s ha un dialogo" % id)
 	assert_eq(_things().size(), ids.size(), "senza filtro ci sono tutte le cose")
-	assert_eq(RoomThings.build(Tiles.load_data(), cues).size(), cues.size(), "filtrate per cue")
+	assert_eq(RoomThings.build(Tiles.load_data(), cues).size(), cues.size() - added.size(), "filtrate per cue")
 
 
 func test_il_riquadro_scrive_va_avanti_e_chiude() -> void:
 	var box := _box()
 	var done := {"ok": false}
 	box.finished.connect(func(): done["ok"] = true)
-	box.start(DIALOGUE, "dead_plant", [])
+	box.start(DIALOGUE, "dead_plant", [preload("res://menu/game_state.gd").new()])   # i flag della partita
 	await _wait_line(box)
 	assert_true(box.box.visible, "il riquadro si vede")
 	assert_eq(box.line.character, "", "la prima riga è del narratore")
@@ -120,7 +122,7 @@ func test_il_riquadro_scrive_va_avanti_e_chiude() -> void:
 
 func test_le_scelte() -> void:
 	var script := GDScript.new()
-	script.source_code = "extends RefCounted\nvar truth := 0\nvar lies := 0\nvar mirror_calling := false\nvar call_visits := 0\nfunc seen(_id: String) -> int:\n\treturn 0\n"
+	script.source_code = "extends RefCounted\nvar truth := 0\nvar lies := 0\nvar mirror_calling := false\nvar call_visits := 0\nfunc seen(_id: String) -> int:\n\treturn 0\nfunc flag(_key: String) -> bool:\n\treturn false\n"
 	script.reload()
 	var box := _box()
 	box.start(DIALOGUE, "covered_mirror", [script.new()])

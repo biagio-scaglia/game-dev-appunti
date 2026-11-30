@@ -63,7 +63,7 @@ func test_la_riga_che_non_va() -> void:
 	tree.root.add_child(box)
 	_owned.append(box)
 	assert_eq(box.text_label.custom_effects.size(), 3, "glitch, shiver, flicker installati")
-	box.start(DIALOGUE, "bed", [])
+	box.start(DIALOGUE, "bed", [preload("res://menu/game_state.gd").new()])   # i flag della partita
 	for i in 30:
 		await tree.process_frame
 		if is_instance_valid(box.line):

@@ -14,3 +14,18 @@ A sound. Like a wet finger on the rim of a glass.
 The mirror. [shiver]The uncovered corner is glowing.[/shiver]
 Lethe: ...What?
 => END
+
+# La fine del capitolo 1 (main.gd): si risveglia nel letto, la stanza è un po' cambiata.
+~ chapter1_wake
+Her bed. Her room. The same night, still. The moon hasn't moved.
+Lethe: ...Selene?
+Nothing. The hum of the computer. The clock on the nightstand, glowing, not ticking.
+Lethe: Selene. You said you'd stay close.
+The moon in the window, between the curtains. For a moment it looks like it blinks.
+Then it's just the moon.
+Lethe: ...Was I dreaming?
+There's dirt under her nails. Her hands smell like roots, and rain.
+On the windowsill, the plant. At the top, a leaf. One. New.
+And on the wall, where there was nothing, a painting. A forest.
+Lethe: ...Not a dream, then. Or not only.
+=> END

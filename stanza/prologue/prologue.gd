@@ -97,8 +97,8 @@ func setup(room_node: Node2D, hero_node: Node2D, talk_node: Node, knock_node: No
 	if state.flag("knock_over"):
 		knock.knock_over = true
 	call_visits = int(state.flags.get("call_visits", 0))
-	if state.flag("mirror_calling"):
-		_call(false)
+	if state.flag("mirror_calling") and not state.flag("prologue_done"):
+		_call(false)                            # dopo la caduta lo specchio non chiama più
 
 
 ## Dove sta l'angolo scoperto dello specchio, nel mondo.
@@ -119,8 +119,9 @@ func _sfx(stream: AudioStream, db := 0.0) -> void:
 
 # --- Il risveglio -----------------------------------------------------------------------
 
-## Il risveglio dopo la cutscene. `pace` accorcia le attese (test).
-func wake_up(pace := 1.0) -> void:
+## Il risveglio dopo la cutscene. `pace` accorcia le attese (test). `cue`: cosa pensa
+## svegliandosi (la prima volta "wake_up"; tornando dalla fine del capitolo, un altro).
+func wake_up(pace := 1.0, cue := "wake_up") -> void:
 	_awake = false
 	hero.global_position = wake_position()
 	hero.set(&"facing", Vector2.DOWN)
@@ -162,7 +163,7 @@ func wake_up(pace := 1.0) -> void:
 		await rise.finished
 	await get_tree().create_timer(0.5 * pace).timeout
 	state.set_flag("woke_up")
-	talk.say(DIALOGUE, "wake_up")
+	talk.say(DIALOGUE, cue)
 
 
 # --- L'obiettivo ------------------------------------------------------------------------
@@ -180,6 +181,8 @@ static func objective_for(awake: bool, looked: int, knocking: bool, calling: boo
 
 
 func current_objective() -> String:
+	if state.flag("prologue_done"):
+		return ""                               # il prologo è finito: la stanza è un posto tranquillo
 	return objective_for(_awake, state.looked_count(), knock.knocking, mirror_calling, _falling)
 
 
@@ -205,8 +208,8 @@ func _on_talk_finished(id: String) -> void:
 	if talk.things.any(func(t: Dictionary) -> bool: return t["id"] == id):
 		state.look(id)
 		state.set_flag("talk_learned")
-		if state.looked_count() >= LOOKS_NEEDED:
-			knock.hurry()
+		if state.looked_count() >= LOOKS_NEEDED and not state.flag("prologue_done"):
+			knock.hurry()                       # dopo il prologo il bussare lo decide l'epilogo
 	if id == "covered_mirror" and _pulled:
 		fall()
 		return
@@ -214,6 +217,8 @@ func _on_talk_finished(id: String) -> void:
 
 
 func _check_call() -> void:
+	if state.flag("prologue_done"):
+		return                                  # lo specchio ha già chiamato: è caduta
 	if is_ready_to_call() and not talk.is_talking():
 		_call(true)
 
