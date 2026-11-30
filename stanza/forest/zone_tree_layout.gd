@@ -12,7 +12,8 @@ const SPAWN := Vector2i(2, 10)
 ## Da ovest si torna alla prima zona.
 const EXITS := [[Rect2i(0, 9, 1, 3), "wake", "east"]]
 ## "hole": risalendo dalle radici, accanto al buco.
-const ENTRIES := {"west": Vector2i(2, 10), "hole": Vector2i(17, 10)}
+## "painting": da casa, attraverso il quadro della foresta (dopo il capitolo 1).
+const ENTRIES := {"west": Vector2i(2, 10), "hole": Vector2i(17, 10), "painting": Vector2i(12, 10)}
 ## Le cose con cui si parla (i cue di forest.dialogue che sono tile).
 const TALKS := ["dead_tree", "root_hole"]
 ## L'albero e il buco tra le radici (le scene della regia li guardano).

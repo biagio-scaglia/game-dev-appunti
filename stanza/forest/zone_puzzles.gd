@@ -312,6 +312,8 @@ func take_treasure(id: String) -> void:
 		treasures.erase(id)
 		_refresh_talk()
 	give(id)
+	if zone.story:
+		zone.story._update_roots_goal()          # la foglia: ora si risale
 
 
 func _refresh_talk() -> void:

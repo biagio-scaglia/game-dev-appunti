@@ -361,7 +361,10 @@ func map_data() -> Dictionary:
 	for sprite in thing_nodes():
 		if sprite.get_meta(&"tile") in ZoneCombat.REST_TILES:
 			rest = sprite.position / TILE - Vector2(0, 0.5)
-	return {"rooms": rooms_out, "doors": doors, "current": String(rooms.current) if rooms else "",
+	var exit_at: Variant = null
+	for e in layout_value("EXITS"):
+		exit_at = Vector2((e[0] as Rect2i).get_center())
+	return {"rooms": rooms_out, "doors": doors, "current": String(rooms.current) if rooms else "", "exit": exit_at,
 		"hero": hero.global_position / TILE, "rest": rest, "boss_room": layout_value("BOSS_ROOM", ""),
 		"boss_alive": not state.flag("deer_defeated")}
 
@@ -483,6 +486,24 @@ func travel(to_zone: String, entry: String) -> void:
 	traveled.emit(to_zone)
 	if is_inside_tree() and get_tree().current_scene == self:
 		get_tree().change_scene_to_file(Zones.scene(to_zone))
+
+
+## Si torna a casa (la stanza di Lethe): dagli specchi dopo il capitolo 1, o alla fine del
+## capitolo ("chapter_end": si risveglia nel letto). Lo stato passa come tra le zone.
+func go_home(entry := "painting") -> void:
+	hero.set(&"frozen", true)
+	var black := ScreenText.black_layer(self, 90)
+	var t := create_tween()
+	t.tween_property(black, "color:a", 1.0, TRAVEL_FADE * 2.0)
+	t.parallel().tween_property(music, "volume_db", -30.0, TRAVEL_FADE * 2.0)
+	await t.finished
+	state.place = Main.ROOM_PLACE
+	var data_out: Dictionary = state.to_save(Vector2.ZERO, int(hero.get("sword_stage")))
+	data_out["entry"] = entry
+	Main.pending_save = data_out
+	traveled.emit("home")
+	if is_inside_tree() and get_tree().current_scene == self:
+		get_tree().change_scene_to_file(Main.ROOM)
 
 
 ## Dove il capitolo per ora finisce: "To be continued", poi il titolo.

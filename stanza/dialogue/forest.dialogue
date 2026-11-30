@@ -46,6 +46,11 @@ else
 	The moon in the mirror hasn't moved.
 She rests a moment, close to the glass. Her heart loosens.
 do rest()
+if chapter_done()
+	The glass is warm. On the other side, for a moment: her room.
+	- Go home.
+		do go_home()
+	- Stay.
 => END
 
 # Quando il cuore è stretto del tutto (forest_zone.gd, die): si riparte dallo specchio.
@@ -159,6 +164,16 @@ if selene_met()
 => END
 
 ~ dead_tree
+if can_return_leaf()
+	The leaf in her hand is warm, like it remembers where it came from.
+	The bark under her palm isn't cold anymore.
+	Lethe: ...I brought it back.
+	do return_leaf()
+	=> END
+if chapter_done()
+	Two leaves now, close together. And a bud, on a branch that was dead.
+	The bark is warm.
+	=> END
 if seen("dead_tree") == 0
 	The bark is cold and smooth. It sounds hollow when she touches it.
 	One leaf. Only one, up high. Still green.
@@ -210,6 +225,11 @@ else
 	The pencil heart. The clean glass.
 She rests, her back against the cool roots. Her heart loosens.
 do rest()
+if chapter_done()
+	For a moment the pencil heart looks like the one on her nightstand.
+	- Go home.
+		do go_home()
+	- Stay.
 => END
 
 ~ root_heart
@@ -468,4 +488,21 @@ It smells like sleep. Like the minute before the alarm goes off.
 		Selene: See? Better.
 - Leave it.
 	Lethe: ...Not now.
+=> END
+
+# La fine del capitolo 1 (forest_story.gd, chapter_end): la foglia è tornata all'albero.
+~ tree_bloom
+The leaf rises out of her hands, slowly, and finds the branch next to the other one.
+Two leaves now. Small. Very green.
+if told_truth()
+	Lethe: It's been a long time. ...But it's not too late. Is it?
+	if selene_met()
+		Selene: That's how it starts. One leaf. Then two.
+else
+	Lethe: Two leaves. ...It won't last.
+	if selene_met()
+		Selene: It might. Leaves don't know they're not supposed to.
+Lethe: I want to go home. ...Just for a little while.
+if selene_met()
+	Selene: Then close your eyes. The moon knows the way.
 => END

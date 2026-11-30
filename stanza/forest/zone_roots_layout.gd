@@ -142,6 +142,8 @@ const DECOR := [
 	["mushrooms", Vector2i(37, 29)], ["mushrooms", Vector2i(3, 20)], ["mushrooms", Vector2i(57, 33)],
 	["pebbles", Vector2i(31, 33)], ["pebbles", Vector2i(14, 21)], ["pebbles", Vector2i(50, 17)],
 	["leaf_litter", Vector2i(29, 29)], ["leaf_litter", Vector2i(31, 31)],
+	# Le radici da cui si è scesi (e si risale: l'uscita, EXITS), sopra la luna della radura.
+	["root_climb", Vector2i(22, 25)],
 	# Il passaggio delle spine: la siepe di rovi al piede della parete, ai lati della porta.
 	# Blocca (non ci si passa sopra); due varianti alternate perché non si veda il ripetersi.
 	["thorns", Vector2i(2, 27)], ["thorns_b", Vector2i(3, 27)], ["thorns", Vector2i(4, 27)],

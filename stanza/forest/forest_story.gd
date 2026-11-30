@@ -25,6 +25,8 @@ extends Node
 ## `pace` accorcia le attese (test).
 
 const Cutscene := preload("res://core/cutscene.gd")
+const ZoneDressing := preload("zone_dressing.gd")
+const ScreenText := preload("res://ui/screen_text.gd")
 const Selene := preload("res://characters/selene/selene.gd")
 const Sparks := preload("res://fx/sparks.gd")
 const Sfx := preload("res://core/sfx.gd")
@@ -46,6 +48,10 @@ const GOAL_HEART := "Find the heart of the roots"
 const GOAL_DEER := "Go where the deer sleeps"
 ## Il passo 6, dopo il cervo: la foglia all'albero (il passo 7).
 const GOAL_LEAF := "Bring the leaf to the dead tree"
+## Nel dungeon, con la foglia: si risale dalle radici della prima stanza.
+const GOAL_CLIMB := "Climb back up the roots, under the tree"
+## La fine del capitolo 1: il cartello.
+const CHAPTER_TITLE := "CHAPTER 1  -  THE FOREST"
 ## Dopo il cuore, i meccanismi uno alla volta (zone_puzzles.gd): così si sa sempre cosa fare.
 const GOAL_THORNS := "Open the thorn passage"
 const GOAL_KEY := "Look behind the thorns"
@@ -244,6 +250,7 @@ func _after_selene() -> void:
 
 ## La zona è pronta: la scena giusta per dove si è (la prima volta), o solo l'obiettivo.
 func zone_ready(_from_travel: bool) -> void:
+	bloom_tree_if_done()
 	match zone.zone_id:
 		"tree":
 			if not state().flag("tree_arrived"):
@@ -265,6 +272,10 @@ func zone_ready(_from_travel: bool) -> void:
 
 
 func tree_goal() -> String:
+	if state().flag("chapter1_done"):
+		return ""
+	if state().flag("item_leaf"):
+		return GOAL_LEAF
 	return GOAL_ROOTS if state().flag("tree_seen") else GOAL_TREE
 
 
@@ -322,7 +333,7 @@ func roots_goal() -> String:
 	if not s.flag("lanterns_lit"):
 		return GOAL_LANTERNS if knows_open() else GOAL_STONE
 	if s.flag("deer_defeated"):
-		return GOAL_LEAF
+		return GOAL_CLIMB if s.flag("item_leaf") else GOAL_LEAF
 	return GOAL_DEER
 
 
@@ -488,3 +499,94 @@ func _on_lanterns_lit() -> void:
 	else:
 		zone.talk.talk_finished.connect(func(_id: String) -> void: zone.talk.say(DIALOGUE, "lanterns_lit"),
 			CONNECT_ONE_SHOT)
+
+
+# --- Il passo 7: la foglia all'albero, la fine del capitolo -------------------------------------
+
+## L'albero fiorito (se il capitolo è finito): lo si rimette entrando nella radura.
+func bloom_tree_if_done() -> void:
+	if zone.zone_id != "tree" or not state().flag("chapter1_done"):
+		return
+	for sprite in zone.thing_nodes():
+		if sprite.get_meta(&"tile") == "dead_tree":
+			ZoneDressing.set_tile(sprite, zone.data, "dead_tree_bloom")
+
+
+## Per i dialoghi: Lethe ha la foglia e sta davanti all'albero.
+func can_return_leaf() -> bool:
+	return zone.zone_id == "tree" and state().flag("item_leaf") and not state().flag("chapter1_done")
+
+
+## Per i dialoghi: ha detto più verità che bugie (il quadro, le ultime parole del capitolo).
+func told_truth() -> bool:
+	return int(state().truth) >= int(state().lies)
+
+
+## Per i dialoghi: il capitolo 1 è finito (gli specchi portano a casa).
+func chapter_done() -> bool:
+	return state().flag("chapter1_done")
+
+
+## Dai dialoghi (gli specchi, dopo il capitolo): a casa, davanti al quadro.
+func go_home() -> void:
+	zone.go_home.call_deferred("painting")
+
+
+## Dai dialoghi (l'albero): la foglia torna. La scena parte quando il dialogo si chiude.
+func return_leaf() -> void:
+	if not can_return_leaf():
+		return
+	zone.talk.talk_finished.connect(func(_id: String) -> void: chapter_end(), CONNECT_ONE_SHOT)
+
+
+## La fine del capitolo: la foglia sale all'albero, l'albero fa una seconda foglia, le ultime
+## parole (diverse con la verità o con le bugie), il cartello, e Lethe si risveglia a casa.
+func chapter_end() -> void:
+	var tree_sprite: Sprite2D = null
+	for sprite in zone.thing_nodes():
+		if sprite.get_meta(&"tile") == "dead_tree":
+			tree_sprite = sprite
+	await cut.begin()
+	var top: Vector2 = tree_sprite.global_position + Vector2(40, -118) if tree_sprite else zone.hero.global_position + Vector2(0, -80)
+	await cut.pan_to(top + Vector2(-30, 40), 1.2)
+	var mote := Node2D.new()                      # la foglia che sale, con la sua scia verde
+	zone.add_child(mote)
+	mote.global_position = zone.hero.global_position + Vector2(0, -24)
+	var trail := Sparks.trail()
+	trail.color_ramp = null
+	trail.color = Color(0.55, 0.95, 0.65)
+	mote.add_child(trail)
+	trail.emitting = true
+	var t := mote.create_tween()
+	t.tween_property(mote, "global_position", top, 1.6 * pace).set_trans(Tween.TRANS_SINE)
+	await t.finished
+	trail.emitting = false
+	mote.queue_free.call_deferred()
+	_sfx(GLINT, 1.2, -2.0)
+	state().set_flag("chapter1_done")
+	if tree_sprite:
+		ZoneDressing.set_tile(tree_sprite, zone.data, "dead_tree_bloom")
+		var flash := tree_sprite.create_tween()
+		tree_sprite.modulate = Color(1.6, 1.8, 1.6)
+		flash.tween_property(tree_sprite, "modulate", Color.WHITE, 1.4 * pace)
+	await cut.wait(0.8)
+	await cut.say(DIALOGUE, "tree_bloom")
+	await _chapter_card()
+	zone.go_home("chapter_end")
+
+
+## Il cartello di fine capitolo: bianco che sale, il titolo, una riga (com'è andata).
+func _chapter_card() -> void:
+	var white := ScreenText.black_layer(zone, 95)
+	white.color = Color(0.92, 0.94, 1.0, 0.0)
+	var canvas := white.get_parent()
+	var title := ScreenText.centered_line(canvas, CHAPTER_TITLE, Color(0.2, 0.18, 0.3))
+	var line := ScreenText.centered_line(canvas, "Two leaves." if told_truth() else "Two leaves. For now.",
+		Color(0.35, 0.32, 0.45))
+	line.position.y += 26
+	var t := create_tween()
+	t.tween_property(white, "color:a", 1.0, 1.6 * pace)
+	t.tween_property(title, "modulate:a", 1.0, 0.8 * pace)
+	t.tween_property(line, "modulate:a", 1.0, 0.8 * pace)
+	t.tween_interval(2.0 * pace)
+	await t.finished

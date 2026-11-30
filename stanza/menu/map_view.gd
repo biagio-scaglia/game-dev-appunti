@@ -1,7 +1,7 @@
 extends Control
 ## La mappa (voce "Map" del menu di pausa): le stanze del posto sottoterra che Lethe ricorda
 ## d'aver visto, i passaggi tra loro, dove sta lei (un punto che batte), il riposo (la cornice
-## d'argento) e, finché il cervo c'è, l'arena segnata di rosso. Le stanze non viste non ci
+## d'argento), l'uscita (una freccia in su) e, finché il cervo c'è, l'arena segnata di rosso. Le stanze non viste non ci
 ## sono; quelle accanto a una vista, solo un contorno e "?". Bere dal Lete può cancellarla
 ## (forest/zone_lethe.gd): la mappa resta com'è, è lei che non si ricorda.
 ## Fuori dai posti a stanze: una riga sola.
@@ -21,6 +21,7 @@ const DOOR := Color(0.62, 0.52, 0.76)
 const HERO := Color(0.95, 0.42, 0.56)
 const REST := Color(0.92, 0.92, 1.0)
 const BOSS := Color(0.85, 0.15, 0.22)
+const EXIT := Color(0.7, 0.82, 1.0)
 
 var data := {}
 var caption: Label
@@ -105,6 +106,12 @@ func _draw() -> void:
 	var rest: Variant = data.get("rest")
 	if rest is Vector2 and _room_seen_at(rest, rooms):
 		draw_rect(Rect2(_cell(rest) - Vector2(2, 2), Vector2(5, 5)), REST)
+	var exit_at: Variant = data.get("exit")              # l'uscita: una freccia in su
+	if exit_at is Vector2 and _room_seen_at(exit_at, rooms):
+		var p := _cell(exit_at)
+		for k in 4:
+			draw_rect(Rect2(p + Vector2(-k - 1, k - 4), Vector2(k * 2 + 2, 1)), EXIT)
+		draw_rect(Rect2(p + Vector2(-1, 0), Vector2(2, 4)), EXIT)
 	var hero: Variant = data.get("hero")
 	if hero is Vector2:
 		var beat := 1.0 + 0.35 * maxf(0.0, sin(_time * 6.0))
