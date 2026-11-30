@@ -152,8 +152,12 @@ SPIKES, CRUMBLE, BOULDERS, TREASURES.
 - **La foglia all'albero** (la radura): *"I brought it back."* La foglia sale e si attacca al ramo
   accanto all'altra: due foglie, e un germoglio. Le ultime parole cambiano con la verità
   (*"It's been a long time. ...But it's not too late."*, Selene: *"That's how it starts."*) o con
-  le bugie (*"Two leaves. ...It won't last."*). *"I want to go home."* Selene: *"Close your eyes.
-  The moon knows the way."* Il cartello *CHAPTER 1 - THE FOREST*.
+  le bugie (*"Two leaves. ...It won't last."*). *"I want to go home."* Selene: *"Then look. The moon left
+  you a door."* Accanto all'albero sale dal terreno **lo specchio di casa**: non mostra la radura,
+  mostra la sua stanza. Selene: *"I can't come through there. ...I'll be here. In the moon. Every
+  night."* *Go home* o *Stay*: si torna quando si vuole (obiettivo *Go home through the mirror*).
+  Passando, la transizione della strada e, sul buio, il cartello *CHAPTER 1 - THE FOREST* con
+  *"Two leaves."* (o *"Two leaves. For now."* con le bugie).
 - **A casa, senza Selene** (l'epilogo, prologue/epilogue.gd): si risveglia nel letto, la stessa
   notte. *"...Selene?"* Niente; la luna alla finestra sembra sbattere l'occhio, poi è solo la luna.
   Terra sotto le unghie. La pianta del davanzale ha **una foglia nuova**; sulla parete c'è **un
@@ -165,8 +169,13 @@ SPIKES, CRUMBLE, BOULDERS, TREASURES.
   somewhere. There was a forest."*), mentire o tacere. Poi *END OF ACT 1*, e si resta in camera.
 - **Il quadro** (dopo l'atto) riporta nella foresta, davanti all'albero; con la verità è una notte
   blu con le due foglie, con le bugie è grigio e restano solo i rossi. Dalla foresta **gli specchi**
-  (lo specchio della prima radura, la cornice d'argento) riportano a casa.
-Il codice: forest/forest_story.gd (chapter_end), prologue/epilogue.gd, main.gd (il quadro, la
+  (lo specchio della prima radura, la cornice d'argento, lo specchio di casa accanto all'albero)
+  riportano a casa, davanti al quadro.
+- **Le transizioni** (fx/route_transition.gd): ogni passaggio (zona, casa, quadro) segue la strada.
+  Con la verità un ingresso dolce **a forma di luna**: la scena resta dentro una luna che si
+  stringe in uno spicchio nel blu della notte, e dall'altra parte si riapre. Con le bugie una
+  **spirale**: l'immagine si avvita verso il centro, arrossa e va al nero.
+Il codice: forest/forest_story.gd (chapter_end, home_mirror), fx/route_transition.gd, prologue/epilogue.gd, main.gd (il quadro, la
 pianta), i dialoghi in forest, prologue e stanza.dialogue.
 
 ## In gioco (passo 5, la fine): la pozza del Lete e la mappa

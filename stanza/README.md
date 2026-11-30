@@ -147,6 +147,11 @@ fx/falling_branch.gd             un ramo secco che cade dal buio: l'ombra per te
 fx/fire.gd                       un fuoco piccolo e vivo (le lanterne): la fiamma a blocchi in 4
                                  fotogrammi mai nello stesso ordine, le braci, il crepitio vicino; la
                                  vampata quando prende
+fx/route_transition.gd           il passaggio tra i posti (zone, stanza, quadro) secondo la strada:
+                                 con la verità la scena si chiude in una luna che diventa uno
+                                 spicchio nel blu della notte; con le bugie si avvita in una spirale
+                                 rossa fino al nero. Sta sulla radice: sopravvive al cambio di scena.
+                                 card(): il cartello di fine capitolo, sul buio
 fx/world_grey.gd                 il mondo che si svuota: con più bugie che verità i colori vanno al
                                  grigio, restano solo i rossi
 prologue/
