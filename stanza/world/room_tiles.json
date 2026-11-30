@@ -3,7 +3,7 @@
   "tiles": {
     "floor": {
       "atlas": [
-        2,
+        6,
         5
       ],
       "size": [
@@ -15,7 +15,7 @@
     },
     "floor_b": {
       "atlas": [
-        3,
+        7,
         5
       ],
       "size": [
@@ -27,8 +27,8 @@
     },
     "wall": {
       "atlas": [
-        4,
-        3
+        0,
+        5
       ],
       "size": [
         1,
@@ -39,8 +39,8 @@
     },
     "wall_poster": {
       "atlas": [
-        5,
-        3
+        1,
+        5
       ],
       "size": [
         1,
@@ -85,8 +85,8 @@
     },
     "door": {
       "atlas": [
-        6,
-        3
+        2,
+        5
       ],
       "size": [
         1,
@@ -97,8 +97,8 @@
     },
     "wall_calendar": {
       "atlas": [
-        7,
-        3
+        3,
+        5
       ],
       "size": [
         1,
@@ -109,7 +109,7 @@
     },
     "covered_mirror": {
       "atlas": [
-        0,
+        4,
         5
       ],
       "size": [
@@ -121,8 +121,8 @@
     },
     "nightstand": {
       "atlas": [
-        4,
-        5
+        0,
+        7
       ],
       "size": [
         1,
@@ -133,8 +133,8 @@
     },
     "dead_plant": {
       "atlas": [
-        5,
-        5
+        1,
+        7
       ],
       "size": [
         1,
@@ -143,10 +143,72 @@
       "layer": "object",
       "solid": true
     },
+    "plant_leaf": {
+      "atlas": [
+        2,
+        7
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "layer": "object",
+      "solid": true
+    },
+    "forest_painting": {
+      "atlas": [
+        2,
+        3
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "layer": "wall",
+      "solid": true,
+      "light": {
+        "offset": [
+          32,
+          30
+        ],
+        "color": [
+          0.6,
+          0.8,
+          1.0
+        ],
+        "energy": 0.35,
+        "radius": 70
+      }
+    },
+    "forest_painting_lie": {
+      "atlas": [
+        4,
+        3
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "layer": "wall",
+      "solid": true,
+      "light": {
+        "offset": [
+          32,
+          30
+        ],
+        "color": [
+          0.9,
+          0.3,
+          0.35
+        ],
+        "energy": 0.25,
+        "radius": 60
+      }
+    },
     "food_tray": {
       "atlas": [
-        6,
-        5
+        3,
+        7
       ],
       "size": [
         1,
@@ -157,8 +219,8 @@
     },
     "wall_top": {
       "atlas": [
-        7,
-        5
+        4,
+        7
       ],
       "size": [
         1,
@@ -235,7 +297,7 @@
     },
     "chair": {
       "atlas": [
-        0,
+        5,
         7
       ],
       "size": [
@@ -247,7 +309,7 @@
     },
     "shelf": {
       "atlas": [
-        2,
+        6,
         3
       ],
       "size": [
@@ -259,7 +321,7 @@
     },
     "lamp": {
       "atlas": [
-        1,
+        5,
         5
       ],
       "size": [
@@ -289,7 +351,7 @@
     },
     "trash_bag": {
       "atlas": [
-        1,
+        6,
         7
       ],
       "size": [
@@ -301,7 +363,7 @@
     },
     "clothes": {
       "atlas": [
-        2,
+        7,
         7
       ],
       "size": [
@@ -313,8 +375,8 @@
     },
     "cushion": {
       "atlas": [
-        3,
-        7
+        0,
+        8
       ],
       "size": [
         1,
@@ -325,8 +387,8 @@
     },
     "paper_balls": {
       "atlas": [
-        4,
-        7
+        1,
+        8
       ],
       "size": [
         1,
@@ -337,8 +399,8 @@
     },
     "console": {
       "atlas": [
-        5,
-        7
+        2,
+        8
       ],
       "size": [
         1,
