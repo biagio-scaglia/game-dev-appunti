@@ -8,7 +8,7 @@ Tutte le scelte tra verità e bugia che ci sono **adesso** nel gioco (prologo e 
 ordine di gioco, e quello che cambiano. Verde: verità (`truth += 1`). Rosso: bugia (`lies += 1`,
 la riga si guasta). Viola: quello che succede dopo. Si aggiorna quando cambiano i dialoghi
 (`stanza/dialogue/*.dialogue`) → [[Sistema Karma]], [[Verità = Magia, Bugia = Spada]].
-Lo stesso schema da spostare e annotare a mano, in Excalidraw: [[Scelte verità e bugia.excalidraw]].
+Lo schizzo corto, a mano (il sentiero delle 12 tappe, verità sopra e bugie sotto), in Excalidraw: [[Scelte verità e bugia.excalidraw]].
 
 ```mermaid
 flowchart TD
