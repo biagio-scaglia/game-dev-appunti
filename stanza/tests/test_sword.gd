@@ -78,3 +78,34 @@ func test_un_nemico_nella_zona_viene_colpito() -> void:
 	sword.hit.connect(func(_b): hits["n"] += 1)
 	await wait_seconds(0.5)
 	assert_eq(hits["n"], 1, "colpito una volta")
+
+
+func test_col_livello_la_lama_si_allunga_davvero() -> void:
+	var plain := _sword(1)
+	var sharper := SWORD.instantiate()
+	sharper.stage = 1
+	sharper.bonus = 2
+	plain.get_parent().add_child(sharper)
+	assert_true(sharper.sprite.scale.x > plain.sprite.scale.x, "il fendente si vede più grande")
+	assert_true(sharper.reach() > plain.reach(), "e prende più lontano")
+	sharper.bonus = 99
+	assert_near(sharper.growth(), sharper.MAX_GROWTH, 0.001, "ma non all'infinito")
+
+
+func test_la_scheggia_che_cresce_sopra_lethe() -> void:
+	var BladeGrow := preload("res://fx/blade_grow.gd")
+	assert_true(BladeGrow.length_for(1, 0) > BladeGrow.length_for(0, 0), "lo stadio la allunga")
+	assert_true(BladeGrow.length_for(1, 1) > BladeGrow.length_for(1, 0), "anche il livello")
+	var holder := Node2D.new()
+	tree.root.add_child(holder)
+	_owned.append(holder)
+	var grow := BladeGrow.new()
+	grow.pace = 0.1
+	grow.from_length = 12.0
+	grow.to_length = 22.0
+	holder.add_child(grow)
+	assert_near(grow.length, 12.0, 0.001, "parte com'era")
+	await wait_seconds(0.12)
+	assert_near(grow.length, 22.0, 0.5, "e arriva a com'è adesso")
+	await wait_seconds(0.3)
+	assert_false(is_instance_valid(grow), "poi se ne va")

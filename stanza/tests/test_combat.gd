@@ -620,3 +620,58 @@ func test_le_bugie_spengono_i_colori_del_mondo() -> void:
 	zone.state.truth = 4
 	await wait_seconds(2.0)
 	assert_near(grey.amount, 0.0, 0.01, "la verità lo riporta")
+
+
+func test_una_scena_sull_ultimo_colpo_non_blocca_lethe() -> void:
+	var hero := _hero(_holder(), Vector2(200, 200))
+	hero.can_slash = true
+	hero.slash()
+	assert_true(hero.is_attacking(), "sta tirando un fendente")
+	hero.update_animation(Vector2.ZERO, false)        # quello che fa cut.begin() sul colpo finale
+	assert_false(hero.is_attacking(), "la scena chiude l'attacco: dopo si torna a camminare")
+
+
+func test_un_fendente_a_vuoto_non_insegna_la_spada() -> void:
+	var zone := await _zone()
+	zone.state.give("glass_sword")
+	zone.sync_abilities()
+	zone.combat.on_hero_attack(&"slash")
+	assert_false(zone.state.flag("slash_learned"), "prima dei nemici il suggerimento deve ancora arrivare")
+
+
+func test_la_mela_non_finisce_nei_rovi() -> void:
+	var zone := await _zone()
+	await tree.physics_frame
+	var inside := Vector2.INF
+	var at: Vector2 = zone.hero.global_position
+	for r in range(32, 900, 16):
+		for k in 24:
+			var p := at + Vector2.from_angle(TAU * k / 24.0) * r
+			if zone.combat._blocked(p):
+				inside = p
+				break
+		if inside != Vector2.INF:
+			break
+	assert_true(inside != Vector2.INF, "c'è qualcosa di solido vicino")
+	var spot: Vector2 = zone.combat.free_spot(inside)
+	assert_false(zone.combat._blocked(spot), "la mela cade dove Lethe arriva")
+	assert_true(spot.distance_to(inside) < inside.distance_to(at) + 1.0, "verso Lethe, non lontano")
+
+
+func test_il_tempo_conta_anche_nella_foresta() -> void:
+	var zone := await _zone()
+	var before: float = zone.state.play_time
+	await wait_seconds(0.3)
+	assert_true(zone.state.play_time > before + 0.2, "il tempo di gioco va avanti: %s" % zone.state.play_time)
+
+
+func test_i_toast_non_si_scrivono_addosso() -> void:
+	var ScreenText := preload("res://ui/screen_text.gd")
+	var holder := _holder()
+	ScreenText.toast(holder, "LV 3", "The shard cuts a little deeper.")
+	ScreenText.toast(holder, "The Heart Room", "Something beats under the roots.")
+	await wait_seconds(0.6)
+	var boxes: Array = holder.get_children().map(func(c): return c.get_child(0))
+	assert_eq(boxes.size(), 2, "due toast")
+	assert_true(boxes[0].modulate.a > 0.9, "il primo si legge")
+	assert_true(boxes[1].modulate.a < 0.01, "il secondo aspetta il suo turno")
