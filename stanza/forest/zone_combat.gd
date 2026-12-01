@@ -46,6 +46,10 @@ const SECRET_DEATHS := 10
 const ZONE_LEVEL := 1
 ## Quanto vicino deve arrivare un nemico perché compaia il tasto della spada.
 const SLASH_HINT_RANGE := 170.0
+## Un oggetto lasciato per terra: quanto spazio libero vuole, e a che passi lo cerca.
+const DROP_RADIUS := 10.0
+const DROP_STEP := 6.0
+const RoomTileset := preload("res://world/room_tileset.gd")
 ## Dove ci si riposa (e ci si risveglia): lo specchio nel bosco, la cornice sottoterra.
 const REST_TILES := ["mirror", "silver_frame"]
 const TILE := 32
@@ -127,12 +131,39 @@ func _on_enemy_died(enemy: Node2D) -> void:
 func drop(id: String, at: Vector2) -> Node2D:
 	var item: Area2D = Pickup.new()
 	item.id = id
-	item.position = at
+	item.position = free_spot(at)
 	item.picked.connect(_on_picked)
 	if ItemIcons.info(id).get("effect", {}).has("heal"):
 		item.wanted = func() -> bool: return zone.state.heart < zone.state.heart_max   # a cuore pieno resta lì
 	zone.world.add_child.call_deferred(item)
 	return item
+
+
+## Un punto per terra dove Lethe arriva: se `at` è dentro un cespuglio o una siepe (un nemico
+## spinto contro i rovi), il primo punto libero andando verso di lei.
+func free_spot(at: Vector2) -> Vector2:
+	if not _blocked(at):
+		return at
+	var hero_at: Vector2 = zone.hero.global_position
+	var steps := ceili(at.distance_to(hero_at) / DROP_STEP)
+	for i in range(1, steps + 1):
+		var p := at.lerp(hero_at, float(i) / steps)
+		if not _blocked(p):
+			return p
+	return hero_at
+
+
+## C'è qualcosa di solido (il mondo) in un cerchietto grande come l'oggetto?
+func _blocked(at: Vector2) -> bool:
+	var space := zone.get_world_2d().direct_space_state
+	var query := PhysicsShapeQueryParameters2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = DROP_RADIUS
+	query.shape = circle
+	query.transform = Transform2D(0.0, at)
+	query.collision_mask = RoomTileset.WORLD_LAYER
+	query.collide_with_areas = false
+	return not space.intersect_shape(query, 1).is_empty()
 
 
 func _on_picked(id: String) -> void:
@@ -220,7 +251,10 @@ func show_slash_hint() -> void:
 
 
 func on_hero_attack(kind: StringName) -> void:
-	if kind != &"slash":
+	# Conta solo davanti ai nemici: un fendente a vuoto prima (lo stesso tasto del parlare,
+	# premuto un po' storta davanti a una cosa) non vuol dire che il tasto l'ha capito, e
+	# senza suggerimento non saprebbe mai come si usa la scheggia.
+	if kind != &"slash" or not zone.state.flag("first_enemy_seen"):
 		return
 	zone.state.set_flag("slash_learned")
 	if slash_hint:
