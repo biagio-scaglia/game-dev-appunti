@@ -19,10 +19,16 @@ const STRIKE_FRAMES := Vector2i(1, 3)
 ## Raggio della zona colpita, per stadio (cresce con la lama). Generoso: si deve sentire che
 ## la lama prende quello che si vede toccare.
 const REACH := [24.0, 28.0, 32.0]
+## Quanto si allunga per ogni punto di bonus (fino a MAX_GROWTH).
+const GROWTH_PER_BONUS := 0.125     # un ottavo: 6 pixel su una cella da 48
+const MAX_GROWTH := 1.5
 ## Luce fredda: la lama riflette la luna.
 const LIGHT_COLOR := Color(0.72, 0.84, 1.0)
 
 @export_range(0, 2) var stage := 0
+## Quanto taglia in più col livello (GameState.attack_bonus): la lama si allunga di un ottavo a
+## ogni gradino, e prende un po' più lontano.
+var bonus := 0
 var direction := Vector2.RIGHT
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -44,14 +50,25 @@ func _ready() -> void:
 	sprite.frame_changed.connect(_on_frame_changed)
 	sprite.animation_finished.connect(func(): sprite.visible = false)
 	sprite.play(SwordFrames.animation(stage))
-	(shape.shape as CircleShape2D).radius = REACH[stage]   # la forma è locale: ogni spada ha la sua
-	shape.position = dir * REACH[stage] * 0.7
+	var grow := growth()
+	sprite.scale = Vector2(grow, grow)
+	(shape.shape as CircleShape2D).radius = reach()   # la forma è locale: ogni spada ha la sua
+	shape.position = dir * reach() * 0.7
 	hitbox.body_entered.connect(func(body): if _striking: _hit(body))
 	light = Glow.light(LIGHT_COLOR, 0.5 + 0.2 * stage, 40.0 + 10.0 * stage)
 	add_child(light)
 	create_tween().tween_property(light, "energy", 0.0, SwordFrames.duration())
 	sfx.play()
 	get_tree().create_timer(maxf(SwordFrames.duration(), sfx.stream.get_length())).timeout.connect(queue_free)
+
+
+## Quanto è più grande del disegno (1 = com'è nello sheet).
+func growth() -> float:
+	return minf(MAX_GROWTH, 1.0 + GROWTH_PER_BONUS * maxi(0, bonus))
+
+
+func reach() -> float:
+	return REACH[stage] * growth()
 
 
 func is_striking() -> bool:
@@ -72,7 +89,7 @@ func _on_frame_changed() -> void:
 	_striking = striking
 	if sprite.frame == STRIKE_FRAMES.y:          # il colpo arriva in fondo: schegge e un tremolio
 		var shards := Sparks.shards(6 + 4 * stage)
-		shards.position = direction.normalized() * REACH[stage] * 0.7
+		shards.position = direction.normalized() * reach() * 0.7
 		add_child(shards)
 		shards.emitting = true
 		var shaker := ScreenShake.new()

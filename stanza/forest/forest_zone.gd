@@ -60,6 +60,7 @@ const ZoneBoulders := preload("zone_boulders.gd")
 const ZoneBoss := preload("zone_boss.gd")
 const ZoneLethe := preload("zone_lethe.gd")
 const RouteTransition := preload("res://fx/route_transition.gd")
+const BladeGrow := preload("res://fx/blade_grow.gd")
 const Zones := preload("zones.gd")
 const ForestStory := preload("forest_story.gd")
 const HERO := preload("res://characters/protagonista/protagonista.tscn")
@@ -304,7 +305,8 @@ func _add_story() -> void:
 	talk.talk_finished.connect(func(_id: String) -> void: story.after_talk(_lies_before))
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	state.play_time += delta   # in pausa conta il menu
 	if hero and talk:
 		story.check_first_enemy()
 		combat.check_slash_hint()
@@ -387,15 +389,28 @@ func sync_abilities() -> void:
 	hero.can_cast = state.can_cast()
 	hero.spell = state.spell
 	hero.can_slash = state.can_slash()
-	hero.attack_bonus = state.attack_bonus()
+	var bonus: int = state.attack_bonus()
 	var stage: int = state.sword_stage()        # la spada cresce con le bugie
-	var grew: bool = stage > int(hero.sword_stage) and state.can_slash() and is_node_ready()
+	var old_stage := int(hero.sword_stage)
+	var old_bonus := int(hero.attack_bonus)
+	var can_show: bool = state.can_slash() and is_node_ready()
+	hero.attack_bonus = bonus
 	hero.sword_stage = stage
-	if grew:
+	if can_show and stage > old_stage:
 		toast(["", "The shard grows.", "The glass is a blade now."][stage],
 			"Another lie. Another piece of the mirror.")
 		if sound:
 			Sfx.play(self, GLINT, 0.7, -4.0)
+	if can_show and (stage > old_stage or bonus > old_bonus):
+		show_blade(BladeGrow.length_for(old_stage, old_bonus), BladeGrow.length_for(stage, bonus))
+
+
+## Sopra Lethe la scheggia, che si allunga da com'era a com'è (si vede che è cresciuta).
+func show_blade(from_length: float, to_length: float) -> void:
+	var grow := BladeGrow.new()
+	grow.from_length = from_length
+	grow.to_length = to_length
+	hero.add_child(grow)
 
 
 ## Nome e riga in alto al centro (il livello, la stanza nuova, la spada che cresce).
