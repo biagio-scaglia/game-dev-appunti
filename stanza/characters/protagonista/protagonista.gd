@@ -169,7 +169,15 @@ func is_attacking() -> bool:
 
 
 ## Sceglie l'animazione di movimento. Pubblica: la usano i test.
+## Se la chiama qualcun altro durante un attacco (una scena che parte sull'ultimo colpo),
+## l'attacco finisce qui: la sua animazione non arriverebbe mai in fondo e Lethe resterebbe
+## ferma per sempre.
 func update_animation(direction: Vector2, running: bool) -> void:
+	if is_attacking():
+		var kind := attacking
+		attacking = &""
+		_buffered = 0.0
+		attack_finished.emit(kind)
 	facing = Facing.dir8(direction, facing)
 	if direction == Vector2.ZERO:
 		_play("idle")
@@ -293,6 +301,7 @@ func _on_frame_changed() -> void:
 			var sword := SWORD.instantiate()
 			sword.direction = aim if aim != Vector2.ZERO else facing.normalized()
 			sword.stage = sword_stage
+			sword.bonus = attack_bonus
 			sword.hit.connect(func(body: Node2D) -> void:
 				if body.has_method(&"hurt"):
 					body.hurt(SWORD_DAMAGE + sword_stage + attack_bonus, &"sword", global_position)
