@@ -14,6 +14,7 @@ config/name="Aletheia"
 config/description="Aletheia (titolo provvisorio): intro dello studio, titolo, e la stanza di Lethe."
 run/main_scene="res://studio_intro/studio_intro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.png"
 
 [autoload]
 
