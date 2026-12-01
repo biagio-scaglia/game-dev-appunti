@@ -12,6 +12,8 @@ const FONT := preload("res://ui/fonts/kenpixel_high_square.ttf")
 const SCREEN := Vector2(640, 360)
 const TOAST_TITLE := Color(1.0, 0.8, 0.9)
 const TOAST_LINE := Color(0.8, 0.76, 0.92)
+## Quanto resta un toast prima che il prossimo possa comparire (entra 0,3 + resta 1,8).
+const TOAST_SLOT := 2.1
 
 
 static func label(text: String, color: Color, font_size := 16) -> Label:
@@ -51,8 +53,13 @@ static func centered_line(canvas: Node, text: String, color: Color) -> Label:
 	return l
 
 
-## Nome e riga in alto al centro, che compaiono e se ne vanno.
+## Nome e riga in alto al centro, che compaiono e se ne vanno. Uno alla volta: se ce n'è già
+## uno (la stanza nuova e il livello insieme), il nuovo aspetta che il vecchio cominci a sparire,
+## invece di scriverci sopra.
 static func toast(parent: Node, title: String, line: String) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	var wait := maxf(0.0, float(parent.get_meta(&"toast_free_at", 0.0)) - now)
+	parent.set_meta(&"toast_free_at", now + wait + TOAST_SLOT)
 	var canvas := CanvasLayer.new()
 	canvas.layer = 8                      # sotto il menu di pausa (10)
 	parent.add_child(canvas)
@@ -64,6 +71,8 @@ static func toast(parent: Node, title: String, line: String) -> void:
 	box.add_child(label(title, TOAST_TITLE))
 	box.add_child(label(line, TOAST_LINE))
 	var t := canvas.create_tween()
+	if wait > 0.0:
+		t.tween_interval(wait)
 	t.tween_property(box, "modulate:a", 1.0, 0.3)
 	t.parallel().tween_property(box, "position:y", 44.0, 0.3)
 	t.tween_interval(1.8)
